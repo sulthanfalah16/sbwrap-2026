@@ -110,7 +110,7 @@ export default function StatsBento({ data }: { data: SummaryData }) {
           <div className="relative h-[300px] w-full sm:h-[430px] md:h-[480px]">
             <img
               src="/art/salon-gathering.jpg"
-              alt="Lukisan bergaya Renaissance suasana diskusi hangat komunitas Soekabahasa"
+              alt="Lukisan arsitektur salon perpustakaan dan meja kopi hangat bergaya Renaissance"
               loading="eager"
               decoding="async"
               className="block h-full w-full object-cover object-center"
