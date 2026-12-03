@@ -96,38 +96,35 @@ export default function PhotoLightbox({
       onClick={onClose}
       className="fixed inset-0 z-50 flex flex-col justify-between bg-[#060C14]/95 p-4 text-white backdrop-blur-xl sm:p-6"
     >
-      {/* Top Bar (Gregor Collienne editorial style) */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-white/10 pb-3"
       >
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-amber-300">
+          <span className="font-serif italic text-base tracking-wide text-amber-300">
             {String(activeIndex + 1).padStart(2, "0")} /{" "}
             {String(COMMUNITY_PHOTOS.length).padStart(2, "0")}
           </span>
           <span className="h-3 w-px bg-white/20" />
           <span className="font-serif text-xl sm:text-2xl">{current.title}</span>
           <span className="hidden text-xs text-slate-400 sm:inline">
-            — {current.meta}
+            · {current.meta}
           </span>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-white/15"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium tracking-wide text-white transition hover:bg-white/15"
         >
-          <span>Close</span>
+          <span>Tutup</span>
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      {/* Center Stage + Desktop Left Filmstrip */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="mx-auto my-auto flex w-full max-w-6xl items-center justify-center gap-6 py-3"
       >
-        {/* Vertical Filmstrip on Desktop (inspired by kolase_reference.mp4) */}
         <div className="hidden flex-col gap-2 md:flex">
           {COMMUNITY_PHOTOS.map((item, idx) => (
             <button
@@ -149,7 +146,6 @@ export default function PhotoLightbox({
           ))}
         </div>
 
-        {/* Main Photo */}
         <div className="relative flex flex-1 items-center justify-center">
           <button
             type="button"
@@ -184,7 +180,6 @@ export default function PhotoLightbox({
         </div>
       </div>
 
-      {/* Mobile Bottom Filmstrip */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="mx-auto flex w-full max-w-md items-center gap-2 overflow-x-auto pb-1 md:hidden no-scrollbar"

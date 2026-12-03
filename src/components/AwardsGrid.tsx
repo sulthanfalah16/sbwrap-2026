@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Crown, Flame, Sparkles, Compass, TrendingUp, RotateCcw, Zap, Users } from "lucide-react";
+import {
+  ChevronDown,
+  Crown,
+  Flame,
+  Sparkles,
+  Compass,
+  TrendingUp,
+  RotateCcw,
+  Zap,
+  Users,
+} from "lucide-react";
 import type { AwardCategory } from "@/types/wrap";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
@@ -39,43 +49,39 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
   return (
     <section
       id="awarding"
-      className="scroll-mt-16 bg-[#08111D] py-16 text-[#F8FAFC] sm:py-24"
+      className="scroll-mt-16 bg-[#08111D] py-14 text-[#F8FAFC] sm:py-22"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* Chapter Header */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-amber-300">
+            <p className="font-serif italic text-lg tracking-wide text-amber-300 sm:text-xl">
               Chapter IV · Hall of Fame &apos;26
             </p>
-            <h2 className="mt-1.5 font-serif text-4xl leading-[1.02] tracking-tight text-white sm:text-6xl">
+            <h2 className="mt-1 font-serif text-4xl leading-[1.02] tracking-tight text-white sm:text-6xl">
               9 Kategori Apresiasi.
             </h2>
           </div>
           <p className="font-serif italic text-lg text-amber-200/80 sm:text-xl">
-            Data bersih 2023–2026 pasca-deduplikasi.
+            Data bersih 2023 - 2026 pasca-deduplikasi.
           </p>
         </div>
 
-        {/* Grand Pedestal Showcase: Oil Painting + 3 Crown Jewels */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-amber-300/25 bg-[#0D192B] shadow-2xl">
+        <div className="mt-7 overflow-hidden rounded-3xl border border-amber-300/25 bg-[#0D192B] shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Painting Column */}
             <div className="relative min-h-[250px] sm:min-h-[320px] lg:col-span-5">
               <img
                 src="/art/hall-of-fame.jpg"
                 alt="Lukisan chiaroscuro mahkota daun salam emas, jam pasir, dan kompas di atas pilar marmer"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="block h-full w-full object-cover"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D192B] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0D192B]" />
-              <span className="absolute top-4 left-4 rounded-full border border-amber-300/35 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-200 backdrop-blur-md">
-                Crown Jewels · I—III
+              <span className="absolute top-4 left-4 rounded-full border border-amber-300/35 bg-black/60 px-3.5 py-1 font-serif italic text-sm text-amber-200 backdrop-blur-md">
+                Crown Jewels · I - III
               </span>
             </div>
 
-            {/* Top 3 Crown Jewel Awards */}
             <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3 sm:p-6 lg:col-span-7">
               {crownAwards.map((award, idx) => (
                 <div
@@ -102,7 +108,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                           <p className="text-xs font-bold text-white sm:text-sm">
                             {w.name}
                           </p>
-                          <p className="font-mono text-[11px] font-semibold text-amber-300">
+                          <p className="text-xs font-semibold text-amber-300">
                             {w.metric}
                           </p>
                         </div>
@@ -121,7 +127,6 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
           </div>
         </div>
 
-        {/* Remaining 6 Collector Cards (Compact, Visual, Tap-to-Expand Runner-ups) */}
         <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {deckAwards.map((award, i) => {
             const roman = ROMAN[i + 3];
@@ -133,13 +138,13 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                    <span className="font-serif italic text-base text-amber-200/80">
                       Trofi {roman}
                     </span>
                     <AwardEmblem id={award.id} />
                   </div>
 
-                  <h3 className="mt-1.5 font-serif text-3xl text-white">
+                  <h3 className="mt-1 font-serif text-3xl text-white">
                     {award.title}
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-400">
@@ -155,7 +160,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                         <p className="text-xs font-bold text-white sm:text-sm">
                           {w.name}
                         </p>
-                        <p className="mt-0.5 font-mono text-[11px] text-sky-300">
+                        <p className="mt-0.5 text-xs font-medium text-sky-300">
                           {w.metric}
                         </p>
                       </div>
@@ -168,7 +173,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                     <button
                       type="button"
                       onClick={() => setOpenId(isOpen ? null : award.id)}
-                      className="flex w-full items-center justify-between font-mono text-[11px] text-slate-400 hover:text-amber-200"
+                      className="flex w-full items-center justify-between text-xs font-medium text-slate-400 hover:text-amber-200"
                     >
                       <span>{isOpen ? "Tutup kandidat" : "Kandidat lain"}</span>
                       <ChevronDown

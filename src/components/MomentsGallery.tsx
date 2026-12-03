@@ -12,16 +12,15 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
     <>
       <section
         id="momen"
-        className="renaissance-paper scroll-mt-16 py-16 text-slate-950 sm:py-24"
+        className="renaissance-paper scroll-mt-16 py-14 text-slate-950 sm:py-22"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-8">
-          {/* Chapter Header */}
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-emerald-700">
+              <p className="font-serif italic text-lg tracking-wide text-emerald-800 sm:text-xl">
                 Chapter III · Di Dalam &amp; Luar Meja
               </p>
-              <h2 className="mt-1.5 font-serif text-4xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
+              <h2 className="mt-1 font-serif text-4xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
                 Lebih dari Sekadar Meja Bahasa.
               </h2>
             </div>
@@ -30,9 +29,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
             </p>
           </div>
 
-          {/* Visual Diptych: Real Finale Photo Card + AI Courtyard Painting Card */}
-          <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Left Card: Closing Event 2026-11 over Real Crowd Photo */}
+          <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-12">
             <div className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-stone-300/80 bg-[#08111D] p-6 text-white shadow-md sm:min-h-[380px] sm:p-8 lg:col-span-6">
               <img
                 src="/photos/meetup-5.jpg"
@@ -44,11 +41,11 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08111D] via-[#08111D]/55 to-[#08111D]/30" />
 
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="rounded-full border border-white/20 bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-300 backdrop-blur-md">
+                <span className="rounded-full border border-white/20 bg-black/45 px-3.5 py-1 font-serif italic text-sm text-amber-300 backdrop-blur-md">
                   {data.highlights.closingEvent2026.date}
                 </span>
-                <span className="rounded-full bg-emerald-500/20 px-3 py-1 font-mono text-[10px] font-bold text-emerald-300 backdrop-blur-md">
-                  All-Time Peak: Agu &apos;25 (49)
+                <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300 backdrop-blur-md">
+                  Peak Agu &apos;25: 49
                 </span>
               </div>
 
@@ -58,7 +55,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
                 </h3>
                 <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-[#08111D]/80 p-4 backdrop-blur-md">
                   <div>
-                    <p className="font-mono text-[10px] uppercase text-slate-400">
+                    <p className="text-[11px] font-medium text-slate-400">
                       Daftar
                     </p>
                     <p className="font-serif text-3xl text-white tabular-nums sm:text-4xl">
@@ -66,7 +63,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase text-slate-400">
+                    <p className="text-[11px] font-medium text-slate-400">
                       Hadir
                     </p>
                     <p className="font-serif text-3xl text-sky-300 tabular-nums sm:text-4xl">
@@ -74,7 +71,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase text-slate-400">
+                    <p className="text-[11px] font-medium text-slate-400">
                       Rate
                     </p>
                     <p className="font-serif text-3xl text-emerald-300 tabular-nums sm:text-4xl">
@@ -85,22 +82,21 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
               </div>
             </div>
 
-            {/* Right Card: Sampingan Events over Renaissance Courtyard Painting */}
             <div className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-stone-300/80 bg-[#08111D] p-6 text-white shadow-md sm:min-h-[380px] sm:p-8 lg:col-span-6">
               <img
                 src="/art/beyond-courtyard.jpg"
                 alt="Ilustrasi halaman Renaissance dengan raket padel, lentera bukber, dan buku"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="pointer-events-none absolute inset-0 block h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08111D] via-[#08111D]/45 to-transparent" />
 
               <div className="relative z-10 flex items-center justify-between">
-                <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-300 backdrop-blur-md">
+                <span className="rounded-full border border-white/20 bg-black/50 px-3.5 py-1 font-serif italic text-sm text-emerald-300 backdrop-blur-md">
                   3 Sampingan &apos;26
                 </span>
-                <span className="rounded-full border border-amber-300/35 bg-black/55 px-3 py-1 font-mono text-[10px] font-bold text-amber-200 backdrop-blur-md">
+                <span className="rounded-full border border-amber-300/35 bg-black/55 px-3 py-1 text-xs font-semibold text-amber-200 backdrop-blur-md">
                   85,7% Wajah Lama
                 </span>
               </div>
@@ -125,9 +121,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
                         <p className="mt-1 font-serif text-3xl text-amber-300 tabular-nums">
                           {ev.registrations}
                         </p>
-                        <p className="font-mono text-[9px] uppercase text-slate-400">
-                          peserta
-                        </p>
+                        <p className="text-[11px] text-slate-400">peserta</p>
                       </div>
                     );
                   })}
@@ -136,13 +130,14 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
             </div>
           </div>
 
-          {/* 8 Real Community Photos — Explicit Width & Height on Mobile & Desktop */}
-          <div className="mt-10">
+          <div className="mt-9">
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+              <span className="font-serif italic text-base text-slate-600">
                 Galeri Dokumentasi 2026 · Tap untuk Layar Penuh
               </span>
-              <span className="font-mono text-xs text-slate-500">8 Foto</span>
+              <span className="text-xs font-semibold text-slate-500">
+                8 Foto
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
@@ -169,7 +164,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
                     <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-mono text-[9px] uppercase tracking-wider text-amber-300">
+                        <p className="font-serif italic text-xs text-amber-300">
                           {item.tag}
                         </p>
                         <p className="truncate text-xs font-bold text-white sm:text-sm">
