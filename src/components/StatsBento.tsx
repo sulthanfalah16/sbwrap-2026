@@ -176,19 +176,19 @@ export default function StatsBento({
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 rounded-3xl border border-stone-300/80 bg-white p-5 shadow-xs sm:p-8 lg:grid-cols-12">
+          <div className="mt-6 grid grid-cols-1 gap-5 rounded-3xl border border-stone-300/80 bg-white p-5 shadow-xs sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="flex items-center justify-between">
-                <span className="font-serif italic text-base text-slate-500">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <span className="whitespace-nowrap font-serif italic text-base text-slate-500">
                   Pilih Tahun
                 </span>
-                <div className="flex gap-1.5">
+                <div className="grid grid-cols-4 gap-1.5 sm:flex">
                   {data.yearly.map((y) => (
                     <button
                       key={y.year}
                       type="button"
                       onClick={() => setSelectedYear(y.year)}
-                      className={`rounded-full px-3 py-1 text-xs font-bold tabular-nums transition ${
+                      className={`rounded-full px-3 py-1.5 text-center text-xs font-bold tabular-nums transition ${
                         y.year === selectedYear
                           ? "bg-[#08111D] text-amber-300"
                           : "bg-stone-100 text-slate-600 hover:bg-stone-200"

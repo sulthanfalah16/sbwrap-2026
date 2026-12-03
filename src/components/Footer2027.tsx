@@ -71,39 +71,41 @@ export default function Footer2027({
               <strong className="text-white">@soekabahasa</strong>!
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
               {isStaged && onUnlockAll && (
                 <button
                   type="button"
                   onClick={onUnlockAll}
-                  className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-xs font-bold text-slate-950 transition hover:bg-amber-200 sm:text-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-5 py-3.5 text-xs font-bold text-slate-950 transition hover:bg-amber-200 sm:w-auto sm:py-3 sm:text-sm"
                 >
                   <Layers className="h-4 w-4" />
                   <span>Buka Semua Bab Sekaligus</span>
                 </button>
               )}
-              <a
-                href="https://instagram.com/soekabahasa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition sm:text-sm ${
-                  isStaged
-                    ? "border border-white/25 bg-[#08111D]/80 text-white backdrop-blur-md hover:bg-[#08111D]"
-                    : "bg-amber-300 text-slate-950 hover:bg-amber-200"
-                }`}
-              >
-                <InstagramGlyph className="h-4 w-4" />
-                <span>@soekabahasa</span>
-              </a>
-              <a
-                href="https://instagram.com/soekabahasa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#08111D]/80 px-5 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-[#08111D] sm:text-sm"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-400" />
-                <span>WhatsApp Community</span>
-              </a>
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+                <a
+                  href="https://instagram.com/soekabahasa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-xs font-bold transition sm:px-5 sm:text-sm ${
+                    isStaged
+                      ? "border border-white/25 bg-[#08111D]/80 text-white backdrop-blur-md hover:bg-[#08111D]"
+                      : "bg-amber-300 text-slate-950 hover:bg-amber-200"
+                  }`}
+                >
+                  <InstagramGlyph className="h-4 w-4 shrink-0" />
+                  <span>@soekabahasa</span>
+                </a>
+                <a
+                  href="https://instagram.com/soekabahasa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-[#08111D]/80 px-4 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-[#08111D] sm:px-5 sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

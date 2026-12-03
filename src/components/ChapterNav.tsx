@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Layers, Sparkles } from "lucide-react";
 
 export const STAGES = [
@@ -23,24 +24,42 @@ export default function ChapterNav({
   onSelectStage: (stageIndex: number) => void;
   onToggleMode: () => void;
 }) {
+  const pillRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    const activeBtn = pillRefs.current[activeStage];
+    if (activeBtn) {
+      activeBtn.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [activeStage, viewMode]);
+
   const progressPct =
-    viewMode === "all" ? 100 : Math.round((activeStage / (STAGES.length - 1)) * 100);
+    viewMode === "all"
+      ? 100
+      : Math.round((activeStage / (STAGES.length - 1)) * 100);
 
   return (
     <nav
       aria-label="Navigasi Bab #SBWrap2026"
-      className="sticky top-3 z-40 mx-auto flex max-w-6xl flex-col items-center gap-1.5 px-3 sm:px-6"
+      className="sticky top-2.5 z-40 mx-auto flex max-w-6xl flex-col items-center gap-1.5 px-3 sm:top-3 sm:px-6"
     >
-      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-stone-300/70 bg-[#08111D]/92 p-1.5 text-white shadow-[0_14px_40px_-10px_rgba(8,17,29,0.55)] backdrop-blur-xl no-scrollbar">
+      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-stone-300/70 bg-[#08111D]/92 p-1 text-white shadow-[0_14px_40px_-10px_rgba(8,17,29,0.55)] backdrop-blur-xl sm:p-1.5 no-scrollbar">
         {STAGES.map((stage) => {
           const isActive =
             viewMode === "staged" && activeStage === stage.index;
           return (
             <button
               key={stage.id}
+              ref={(el) => {
+                pillRefs.current[stage.index] = el;
+              }}
               type="button"
               onClick={() => onSelectStage(stage.index)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 sm:px-3.5 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 sm:px-3.5 ${
                 isActive
                   ? "bg-amber-300 text-slate-950 shadow-xs"
                   : "text-slate-300 hover:bg-white/10 hover:text-white"
@@ -65,7 +84,7 @@ export default function ChapterNav({
         <button
           type="button"
           onClick={onToggleMode}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
             viewMode === "all"
               ? "border-amber-300/50 bg-amber-300/20 text-amber-200"
               : "border-white/15 bg-white/5 text-slate-200 hover:bg-white/15"
@@ -85,9 +104,8 @@ export default function ChapterNav({
         </button>
       </div>
 
-      {/* Subtle Stage Progress Bar */}
       {viewMode === "staged" && (
-        <div className="h-0.5 w-44 overflow-hidden rounded-full bg-stone-400/30 sm:w-64">
+        <div className="h-0.5 w-40 overflow-hidden rounded-full bg-stone-400/30 sm:w-64">
           <div
             style={{ width: `${Math.max(progressPct, 12)}%` }}
             className="h-full rounded-full bg-amber-400 transition-all duration-500 ease-out"
