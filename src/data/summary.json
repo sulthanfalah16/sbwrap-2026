@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "brand": "Soekabahasa",
+    "edition": "Soekabahasa Editions | Wrap '26 — The Polyglot Renaissance",
+    "period": "Agustus 2023 – November 2026",
+    "totalParticipants": 477,
+    "totalRegistrations": 1115,
+    "totalEvents": 39,
+    "intiEvents": 35,
+    "sampinganEvents": 4,
+    "avgPerIntiAllTime": 29.9,
+    "returningPctAllTime": 57.2,
+    "segments": {
+      "loyal5Plus": 48,
+      "repeat2to4": 131,
+      "oneTime": 298
+    },
+    "phoneNormalizationNote": "Strip spaces/dashes/parens; convert leading +62 or 62 to 0; then SHA-256 hex lowercase."
+  },
+  "yearly": [
+    {
+      "year": 2023,
+      "eventsTotal": 3,
+      "eventsInti": 3,
+      "eventsSamp": 0,
+      "registrations": 71,
+      "avgPerInti": 23.7,
+      "uniqueParticipants": 53,
+      "newRegistrations": 53,
+      "returningRegistrations": 18,
+      "returningPct": 25.4,
+      "cohortSize": 53,
+      "cohortReturned2x": 29,
+      "cohortRetentionPct": 54.7,
+      "cohortLoyal5x": 8
+    },
+    {
+      "year": 2024,
+      "eventsTotal": 12,
+      "eventsInti": 12,
+      "eventsSamp": 0,
+      "registrations": 312,
+      "avgPerInti": 26.0,
+      "uniqueParticipants": 163,
+      "newRegistrations": 144,
+      "returningRegistrations": 168,
+      "returningPct": 53.8,
+      "cohortSize": 144,
+      "cohortReturned2x": 69,
+      "cohortRetentionPct": 47.9,
+      "cohortLoyal5x": 22
+    },
+    {
+      "year": 2025,
+      "eventsTotal": 12,
+      "eventsInti": 11,
+      "eventsSamp": 1,
+      "registrations": 399,
+      "avgPerInti": 34.9,
+      "uniqueParticipants": 214,
+      "newRegistrations": 159,
+      "returningRegistrations": 240,
+      "returningPct": 60.2,
+      "cohortSize": 159,
+      "cohortReturned2x": 46,
+      "cohortRetentionPct": 28.9,
+      "cohortLoyal5x": 14
+    },
+    {
+      "year": 2026,
+      "eventsTotal": 12,
+      "eventsInti": 9,
+      "eventsSamp": 3,
+      "registrations": 333,
+      "avgPerInti": 30.9,
+      "uniqueParticipants": 174,
+      "newRegistrations": 121,
+      "returningRegistrations": 212,
+      "returningPct": 63.7,
+      "cohortSize": 121,
+      "cohortReturned2x": 35,
+      "cohortRetentionPct": 28.9,
+      "cohortLoyal5x": 4
+    }
+  ],
+  "languages2026": [
+    {
+      "group": "English Intermediate",
+      "count": 71
+    },
+    {
+      "group": "English Beginner",
+      "count": 54
+    },
+    {
+      "group": "English Advanced",
+      "count": 42
+    },
+    {
+      "group": "Japanese",
+      "count": 31
+    },
+    {
+      "group": "Mandarin",
+      "count": 26
+    },
+    {
+      "group": "German",
+      "count": 26
+    },
+    {
+      "group": "Korean",
+      "count": 12
+    },
+    {
+      "group": "French",
+      "count": 7
+    },
+    {
+      "group": "Esperanto",
+      "count": 4
+    }
+  ],
+  "languagesAllTime": [
+    {
+      "group": "English Intermediate",
+      "count": 283
+    },
+    {
+      "group": "English Advanced",
+      "count": 200
+    },
+    {
+      "group": "English Beginner",
+      "count": 179
+    },
+    {
+      "group": "Japanese",
+      "count": 88
+    },
+    {
+      "group": "Mandarin",
+      "count": 87
+    },
+    {
+      "group": "French",
+      "count": 35
+    },
+    {
+      "group": "German",
+      "count": 26
+    },
+    {
+      "group": "Korean",
+      "count": 17
+    },
+    {
+      "group": "Sundanese",
+      "count": 7
+    },
+    {
+      "group": "Esperanto",
+      "count": 4
+    },
+    {
+      "group": "Javanese",
+      "count": 1
+    }
+  ],
+  "acquisition2026": [
+    {
+      "channel": "Instagram",
+      "count": 49
+    },
+    {
+      "channel": "Teman/Kenalan",
+      "count": 40
+    },
+    {
+      "channel": "Threads",
+      "count": 13
+    },
+    {
+      "channel": "Media sosial lain",
+      "count": 2
+    },
+    {
+      "channel": "Twitter/X",
+      "count": 1
+    },
+    {
+      "channel": "Reddit",
+      "count": 1
+    }
+  ],
+  "highlights": {
+    "peakEventAllTime": {
+      "id": "2025-08",
+      "name": "Soekabahasa Agustus 2025",
+      "registrations": 49
+    },
+    "closingEvent2026": {
+      "id": "2026-11",
+      "name": "Soekabahasa November 2026",
+      "date": "29 Nov 2026",
+      "registrations": 47,
+      "attended": 34,
+      "attendanceRatePct": 72.3
+    },
+    "sampingan2026": [
+      {
+        "id": "2026-03-BUKBER",
+        "name": "Bukber Soekabahasa 2026",
+        "registrations": 13
+      },
+      {
+        "id": "2026-05-PADEL",
+        "name": "Soeka Olahraga – Padel",
+        "registrations": 17
+      },
+      {
+        "id": "2026-11-EPLC",
+        "name": "EPLC English Trial Class",
+        "registrations": 25
+      }
+    ]
+  },
+  "awards2026": [
+    {
+      "id": "soeka-legend",
+      "title": "Soeka Legend",
+      "criteria": "Paling sering daftar sepanjang masa (2023–2026)",
+      "winners": [
+        {
+          "name": "Muhammad Rafli",
+          "metric": "30x"
+        }
+      ],
+      "shortlist": [
+        "Frida Najihan Sabila (25x)",
+        "Khoerul Anwar (23x)",
+        "Yani Wulandari (22x)",
+        "Pajar (19x)"
+      ]
+    },
+    {
+      "id": "mvp-2026",
+      "title": "MVP 2026",
+      "criteria": "Paling sering daftar di tahun 2026",
+      "winners": [
+        {
+          "name": "Muhammad Rafli",
+          "metric": "9x"
+        },
+        {
+          "name": "Vivin Yulita Kurniasari",
+          "metric": "9x"
+        }
+      ],
+      "shortlist": [
+        "anhal (8x)",
+        "Syifa Nur Rizki (8x)",
+        "Alka Fadilla Syarief (8x)"
+      ]
+    },
+    {
+      "id": "unstoppable-streak",
+      "title": "Unstoppable Streak",
+      "criteria": "Daftar berturut-turut tanpa jeda",
+      "winners": [
+        {
+          "name": "Muhammad Rafli",
+          "metric": "12 Inti berturut-turut"
+        },
+        {
+          "name": "Frida Najihan Sabila",
+          "metric": "20 Semua Acara berturut-turut"
+        }
+      ],
+      "shortlist": [
+        "Pajar (14 semua acara)",
+        "Nabilah Zulfaa Afifah (10 Inti)"
+      ]
+    },
+    {
+      "id": "rookie-of-the-year",
+      "title": "Rookie of the Year",
+      "criteria": "Pertama kali daftar di 2026 & paling rajin",
+      "winners": [
+        {
+          "name": "Syifa Nur Rizki",
+          "metric": "8x di 2026"
+        }
+      ],
+      "shortlist": [
+        "Tommy Suherman (5x)",
+        "femina Dumiyanti (5x)",
+        "Audrey Diwantri Alodia (5x)"
+      ]
+    },
+    {
+      "id": "polyglot-explorer",
+      "title": "Polyglot Explorer",
+      "criteria": "Ikut grup bahasa paling banyak",
+      "winners": [
+        {
+          "name": "Alka Fadilla Syarief",
+          "metric": "3 bahasa di 2026 (EN, JP, KR)"
+        },
+        {
+          "name": "Sajid Dhiyaurrahman Djunaedy",
+          "metric": "3 bahasa di 2026 (FR, JP, ZH)"
+        }
+      ],
+      "shortlist": [
+        "anhal (3 bhs all-time)",
+        "Ravi (3 bhs all-time)"
+      ]
+    },
+    {
+      "id": "level-up",
+      "title": "Level Up",
+      "criteria": "Naik level di grup English (Beg → Int → Adv)",
+      "winners": [
+        {
+          "name": "Imanda",
+          "metric": "Naik 2 level"
+        },
+        {
+          "name": "Dwirachmat Fitra Bhaskara",
+          "metric": "Naik 2 level"
+        }
+      ],
+      "shortlist": [
+        "23 peserta naik 1 level (termasuk Rafli & Nabilah Zulfaa)"
+      ]
+    },
+    {
+      "id": "the-comeback",
+      "title": "The Comeback",
+      "criteria": "Lama menghilang lalu kembali di 2026",
+      "winners": [
+        {
+          "name": "Syadiah Fadillah",
+          "metric": "Gap 33 acara"
+        },
+        {
+          "name": "Vivin Yulita Kurniasari",
+          "metric": "Comeback tersubur (absen 21 → 9x di 2026)"
+        }
+      ],
+      "shortlist": [
+        "Alicia Cahyani Kwan (29 acara)",
+        "Rai Nayatri (27 acara)"
+      ]
+    },
+    {
+      "id": "early-bird",
+      "title": "Early Bird",
+      "criteria": "Paling cepat daftar saat form dibuka",
+      "winners": [
+        {
+          "name": "anhal",
+          "metric": "Avg rank 5.4 (6x Top 3)"
+        },
+        {
+          "name": "Aisyah Andini",
+          "metric": "Avg rank 6.1 (5x Top 3)"
+        }
+      ],
+      "shortlist": [
+        "Muhammad Amin (Avg 6.4)",
+        "Rafli & Khoerul Anwar (12x Top 3)"
+      ]
+    },
+    {
+      "id": "soeka-socialite",
+      "title": "Soeka Socialite",
+      "criteria": "Paling sering ikut acara sampingan (2025–2026)",
+      "winners": [
+        {
+          "name": "Frida Najihan Sabila",
+          "metric": "3 acara"
+        },
+        {
+          "name": "Della Deviana",
+          "metric": "3 acara"
+        },
+        {
+          "name": "Alifia Bintang Azzahra",
+          "metric": "3 acara"
+        },
+        {
+          "name": "Sulthan Falah",
+          "metric": "3 acara"
+        }
+      ],
+      "shortlist": [
+        "Yani Wulandari (2x)",
+        "Vivin Yulita Kurniasari (2x)"
+      ]
+    }
+  ]
+}
