@@ -14,9 +14,9 @@ const participantsData = participantsJson as Participant[];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#FBFBF9] text-[#0F172A]">
+    <main className="min-h-screen bg-[#F9F7F2] text-[#0F172A]">
       <HeroParallax />
-      <div className="relative bg-[#FBFBF9] pt-4">
+      <div className="relative bg-[#F9F7F2] pt-3">
         <ChapterNav />
         <StatsBento data={summaryData} />
         <MomentsGallery data={summaryData} />

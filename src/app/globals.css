@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #0b1622;
-  --bg-dark-elevated: #122133;
-  --bg-light: #fbfbf9;
-  --bg-subtle: #f3f5f8;
+  --bg-dark: #08111d;
+  --bg-dark-elevated: #101e30;
+  --bg-light: #f9f7f2;
+  --bg-subtle: #efeae0;
   --text-dark: #0f172a;
   --text-light: #f8fafc;
   --accent-sky: #0284c7;
-  --accent-coral: #ec4899;
+  --accent-gold: #d99b26;
+  --accent-coral: #e11d74;
   --accent-emerald: #10b981;
-  --accent-gold: #f59e0b;
 }
 
 @theme inline {
@@ -26,9 +26,32 @@ body {
   background-color: var(--bg-light);
   color: var(--text-dark);
   font-family: var(--font-sans);
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Warm museum parchment subtle surface */
+.renaissance-paper {
+  background-color: #f9f7f2;
+  background-image: radial-gradient(
+      circle at 15% 10%,
+      rgba(217, 155, 38, 0.06),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(2, 132, 199, 0.05),
+      transparent 45%
+    );
 }

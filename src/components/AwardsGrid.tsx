@@ -1,199 +1,193 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Crown, Flame, Sparkles, Compass, TrendingUp, RotateCcw, Zap, Users } from "lucide-react";
 import type { AwardCategory } from "@/types/wrap";
 
-const AWARD_META: Record<
-  string,
-  { badge: string; group: "consistency" | "exploration"; accent: string }
-> = {
-  "soeka-legend": {
-    badge: "01 · Legend",
-    group: "consistency",
-    accent: "text-[#F59E0B]",
-  },
-  "mvp-2026": {
-    badge: "02 · MVP",
-    group: "consistency",
-    accent: "text-[#0284C7]",
-  },
-  "unstoppable-streak": {
-    badge: "03 · Streak",
-    group: "consistency",
-    accent: "text-[#EC4899]",
-  },
-  "rookie-of-the-year": {
-    badge: "04 · Rookie",
-    group: "exploration",
-    accent: "text-[#10B981]",
-  },
-  "polyglot-explorer": {
-    badge: "05 · Polyglot",
-    group: "exploration",
-    accent: "text-[#0284C7]",
-  },
-  "level-up": {
-    badge: "06 · Growth",
-    group: "exploration",
-    accent: "text-[#10B981]",
-  },
-  "the-comeback": {
-    badge: "07 · Comeback",
-    group: "exploration",
-    accent: "text-[#EC4899]",
-  },
-  "early-bird": {
-    badge: "08 · Speed",
-    group: "consistency",
-    accent: "text-[#F59E0B]",
-  },
-  "soeka-socialite": {
-    badge: "09 · Socialite",
-    group: "consistency",
-    accent: "text-[#0284C7]",
-  },
-};
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
+function AwardEmblem({ id }: { id: string }) {
+  const cls = "h-5 w-5 text-amber-300";
+  switch (id) {
+    case "soeka-legend":
+      return <Crown className={cls} />;
+    case "mvp-2026":
+      return <Sparkles className={cls} />;
+    case "unstoppable-streak":
+      return <Flame className={cls} />;
+    case "rookie-of-the-year":
+      return <Sparkles className="h-5 w-5 text-emerald-300" />;
+    case "polyglot-explorer":
+      return <Compass className="h-5 w-5 text-sky-300" />;
+    case "level-up":
+      return <TrendingUp className="h-5 w-5 text-emerald-300" />;
+    case "the-comeback":
+      return <RotateCcw className="h-5 w-5 text-pink-300" />;
+    case "early-bird":
+      return <Zap className={cls} />;
+    default:
+      return <Users className="h-5 w-5 text-sky-300" />;
+  }
+}
 
 export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
-  const [filter, setFilter] = useState<"all" | "consistency" | "exploration">(
-    "all"
-  );
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  const visibleAwards = awards.filter((award) => {
-    if (filter === "all") return true;
-    return AWARD_META[award.id]?.group === filter;
-  });
-
-  const toggleShortlist = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+  const crownAwards = awards.slice(0, 3);
+  const deckAwards = awards.slice(3);
 
   return (
     <section
       id="awarding"
-      className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
+      className="scroll-mt-16 bg-[#08111D] py-16 text-[#F8FAFC] sm:py-24"
     >
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#F59E0B]">
-            Bab 04 · Hall of Fame · Awarding 2026
-          </p>
-          <h2 className="mt-3 font-serif text-4xl leading-[1.06] tracking-tight text-slate-900 sm:text-6xl">
-            9 Kategori Apresiasi Komunitas.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            Penghargaan resmi berdasarkan data bersih{" "}
-            <span className="font-semibold text-slate-900">
-              Database Soekabahasa
-            </span>{" "}
-            (2023–2026) pasca-deduplikasi identitas.
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Chapter Header */}
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-amber-300">
+              Chapter IV · Hall of Fame &apos;26
+            </p>
+            <h2 className="mt-1.5 font-serif text-4xl leading-[1.02] tracking-tight text-white sm:text-6xl">
+              9 Kategori Apresiasi.
+            </h2>
+          </div>
+          <p className="font-serif italic text-lg text-amber-200/80 sm:text-xl">
+            Data bersih 2023–2026 pasca-deduplikasi.
           </p>
         </div>
 
-        <div className="inline-flex flex-wrap gap-1.5 self-start rounded-full border border-slate-200 bg-white p-1">
-          {[
-            { id: "all", label: "Semua (9)" },
-            { id: "consistency", label: "Konsistensi" },
-            { id: "exploration", label: "Eksplorasi & Growth" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() =>
-                setFilter(tab.id as "all" | "consistency" | "exploration")
-              }
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                filter === tab.id
-                  ? "bg-[#0B1622] text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
+        {/* Grand Pedestal Showcase: Oil Painting + 3 Crown Jewels */}
+        <div className="mt-8 overflow-hidden rounded-3xl border border-amber-300/25 bg-[#0D192B] shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Painting Column */}
+            <div className="relative min-h-[250px] sm:min-h-[320px] lg:col-span-5">
+              <img
+                src="/art/hall-of-fame.jpg"
+                alt="Lukisan chiaroscuro mahkota daun salam emas, jam pasir, dan kompas di atas pilar marmer"
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D192B] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0D192B]" />
+              <span className="absolute top-4 left-4 rounded-full border border-amber-300/35 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-200 backdrop-blur-md">
+                Crown Jewels · I—III
+              </span>
+            </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visibleAwards.map((award) => {
-          const meta = AWARD_META[award.id] ?? {
-            badge: "Award",
-            group: "consistency",
-            accent: "text-slate-700",
-          };
-          const isExpanded = !!expandedIds[award.id];
-
-          return (
-            <article
-              key={award.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs transition hover:border-slate-300"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`font-mono text-[11px] font-semibold uppercase tracking-[0.18em] ${meta.accent}`}
-                  >
-                    {meta.badge}
-                  </span>
-                </div>
-
-                <h3 className="mt-2 font-serif text-3xl text-slate-950">
-                  {award.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                  {award.criteria}
-                </p>
-
-                <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-4">
-                  {award.winners.map((winner) => (
-                    <div
-                      key={`${award.id}-${winner.name}`}
-                      className="rounded-xl bg-[#F3F5F8] px-3.5 py-2.5"
-                    >
-                      <p className="text-sm font-bold text-slate-950">
-                        {winner.name}
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-[#0284C7]">
-                        {winner.metric}
-                      </p>
+            {/* Top 3 Crown Jewel Awards */}
+            <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3 sm:p-6 lg:col-span-7">
+              {crownAwards.map((award, idx) => (
+                <div
+                  key={award.id}
+                  className="flex flex-col justify-between rounded-2xl border border-amber-300/20 bg-gradient-to-b from-amber-300/[0.08] to-[#08111D]/90 p-4 sm:p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-serif italic text-lg text-amber-300">
+                        {ROMAN[idx]}.
+                      </span>
+                      <AwardEmblem id={award.id} />
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <h3 className="mt-2 font-serif text-2xl leading-tight text-white sm:text-3xl">
+                      {award.title}
+                    </h3>
 
-              {award.shortlist.length > 0 && (
-                <div className="mt-4 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleShortlist(award.id)}
-                    className="flex w-full items-center justify-between text-xs font-semibold text-slate-600 hover:text-slate-950"
-                  >
-                    <span>
-                      {isExpanded ? "Sembunyikan kandidat" : "Lihat kandidat teratas"}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {isExpanded && (
-                    <ul className="mt-2.5 space-y-1 border-t border-slate-100 pt-2.5 text-xs text-slate-600">
-                      {award.shortlist.map((item) => (
-                        <li key={item} className="leading-relaxed">
-                          · {item}
-                        </li>
+                    <div className="mt-4 space-y-2">
+                      {award.winners.map((w) => (
+                        <div
+                          key={`${award.id}-${w.name}`}
+                          className="rounded-xl border border-white/10 bg-black/35 px-3 py-2"
+                        >
+                          <p className="text-xs font-bold text-white sm:text-sm">
+                            {w.name}
+                          </p>
+                          <p className="font-mono text-[11px] font-semibold text-amber-300">
+                            {w.metric}
+                          </p>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
+                  </div>
+
+                  {award.shortlist.length > 0 && (
+                    <p className="mt-3 border-t border-white/10 pt-2.5 text-[11px] leading-snug text-slate-400">
+                      {award.shortlist.slice(0, 2).join(" · ")}
+                    </p>
                   )}
                 </div>
-              )}
-            </article>
-          );
-        })}
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Remaining 6 Collector Cards (Compact, Visual, Tap-to-Expand Runner-ups) */}
+        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {deckAwards.map((award, i) => {
+            const roman = ROMAN[i + 3];
+            const isOpen = openId === award.id;
+            return (
+              <article
+                key={award.id}
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#101E30] p-5 transition hover:border-amber-300/35"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">
+                      Trofi {roman}
+                    </span>
+                    <AwardEmblem id={award.id} />
+                  </div>
+
+                  <h3 className="mt-1.5 font-serif text-3xl text-white">
+                    {award.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    {award.criteria}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {award.winners.map((w) => (
+                      <div
+                        key={`${award.id}-${w.name}`}
+                        className="flex-1 basis-[140px] rounded-xl border border-white/10 bg-[#08111D]/80 px-3 py-2.5"
+                      >
+                        <p className="text-xs font-bold text-white sm:text-sm">
+                          {w.name}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] text-sky-300">
+                          {w.metric}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {award.shortlist.length > 0 && (
+                  <div className="mt-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : award.id)}
+                      className="flex w-full items-center justify-between font-mono text-[11px] text-slate-400 hover:text-amber-200"
+                    >
+                      <span>{isOpen ? "Tutup kandidat" : "Kandidat lain"}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <p className="mt-2 border-t border-white/10 pt-2 text-xs text-slate-300">
+                        {award.shortlist.join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

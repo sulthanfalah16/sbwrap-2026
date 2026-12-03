@@ -1,61 +1,47 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { toPng } from "html-to-image";
-import {
-  Check,
-  Copy,
-  Download,
-  Lock,
-  Search,
-  Sparkles,
-} from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, Copy, Download, Lock, Search, Sparkles } from "lucide-react";
 import { hashPhoneNumber } from "@/lib/phone-hash";
 import type { Participant } from "@/types/wrap";
 
-const PERSONA_STYLES: Record<
+const PERSONA_CREST: Record<
   string,
-  { bg: string; border: string; text: string; tagline: string }
+  { pill: string; accentHex: string; motto: string }
 > = {
   "Soeka Legend": {
-    bg: "bg-amber-400/15",
-    border: "border-amber-300/40",
-    text: "text-amber-300",
-    tagline: "Penjaga nyala Soekabahasa lintas tahun.",
+    pill: "border-amber-300/50 bg-amber-400/20 text-amber-200",
+    accentHex: "#FCD34D",
+    motto: "Penjaga nyala Soekabahasa lintas tahun.",
   },
   "Loyal Regular": {
-    bg: "bg-emerald-400/15",
-    border: "border-emerald-300/40",
-    text: "text-emerald-300",
-    tagline: "Wajah akrab yang selalu bikin meja terasa hangat.",
+    pill: "border-emerald-300/50 bg-emerald-400/20 text-emerald-200",
+    accentHex: "#6EE7B7",
+    motto: "Selalu bikin meja diskusi terasa hangat.",
   },
   "Rising Star": {
-    bg: "bg-pink-400/15",
-    border: "border-pink-300/40",
-    text: "text-pink-300",
-    tagline: "Baru bergabung di 2026, langsung melesat aktif!",
+    pill: "border-pink-300/50 bg-pink-400/20 text-pink-200",
+    accentHex: "#F9A8D4",
+    motto: "Debut di 2026, langsung melesat aktif!",
   },
   "Repeat Explorer": {
-    bg: "bg-sky-400/15",
-    border: "border-sky-300/40",
-    text: "text-sky-300",
-    tagline: "Selalu kembali untuk cerita dan bahasa baru.",
+    pill: "border-sky-300/50 bg-sky-400/20 text-sky-200",
+    accentHex: "#7DD3FC",
+    motto: "Kembali untuk cerita & bahasa baru.",
   },
   "Comeback Kid": {
-    bg: "bg-amber-300/15",
-    border: "border-amber-200/40",
-    text: "text-amber-200",
-    tagline: "Sempat jeda panjang, lalu pulang lagi di 2026.",
+    pill: "border-amber-200/50 bg-amber-300/20 text-amber-100",
+    accentHex: "#FDE68A",
+    motto: "Sempat jeda panjang, pulang lagi di '26.",
   },
   "Curious Traveler": {
-    bg: "bg-white/10",
-    border: "border-white/25",
-    text: "text-slate-200",
-    tagline: "Langkah pertama yang berharga—meja 2027 menunggumu!",
+    pill: "border-white/30 bg-white/15 text-slate-100",
+    accentHex: "#E2E8F0",
+    motto: "Langkah pertama — kursi 2027 menunggumu!",
   },
 };
 
-function formatEventCode(code: string): string {
+function formatEventShort(code: string): string {
   if (!code) return "-";
   const months: Record<string, string> = {
     "01": "Jan",
@@ -71,12 +57,189 @@ function formatEventCode(code: string): string {
     "11": "Nov",
     "12": "Des",
   };
-  const parts = code.split("-");
-  if (parts.length >= 2 && months[parts[1]]) {
-    const suffix = parts.slice(2).join(" ");
-    return `${months[parts[1]]} ${parts[0]}${suffix ? ` (${suffix})` : ""}`;
+  const p = code.split("-");
+  return p.length >= 2 && months[p[1]] ? `${months[p[1]]} '${p[0].slice(2)}` : code;
+}
+
+/**
+ * Renders a crisp 1080x1920 (9:16) IG Story PNG directly via HTML5 Canvas,
+ * incorporating the Renaissance fresco sky image so it works 100% reliably
+ * across iOS Safari, Android Chrome, Instagram/WhatsApp WebViews, and Desktop.
+ */
+async function exportStoryCardCanvas(user: Participant): Promise<string> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas unsupported");
+
+  // 1. Base Midnight Gradient
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, 1920);
+  bgGrad.addColorStop(0, "#0A1728");
+  bgGrad.addColorStop(0.5, "#07101C");
+  bgGrad.addColorStop(1, "#091524");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // 2. Load Renaissance Fresco Sky Backdrop
+  await new Promise<void>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      ctx.save();
+      ctx.globalAlpha = 0.62;
+      ctx.drawImage(img, 0, 0, 1080, 1920);
+      ctx.restore();
+      resolve();
+    };
+    img.onerror = () => resolve();
+    img.src = "/art/story-card-fresco.jpg";
+  });
+
+  // Radial dark center vignette for legibility
+  const vig = ctx.createRadialGradient(540, 960, 220, 540, 960, 1050);
+  vig.addColorStop(0, "rgba(8,17,29,0.72)");
+  vig.addColorStop(1, "rgba(8,17,29,0.45)");
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // 3. Golden Ratio Outer Frame & Celestial Circle
+  ctx.strokeStyle = "rgba(252, 211, 77, 0.28)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(56, 56, 968, 1808);
+
+  ctx.beginPath();
+  ctx.arc(540, 960, 410, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(252, 211, 77, 0.14)";
+  ctx.stroke();
+
+  // 4. Header
+  ctx.fillStyle = "#FCD34D";
+  ctx.font = "700 26px system-ui, -apple-system, sans-serif";
+  ctx.fillText("SOEKABAHASA EDITIONS", 104, 140);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#CBD5E1";
+  ctx.fillText("#SBWRAP2026", 976, 140);
+  ctx.textAlign = "left";
+
+  // 5. Persona & Percentile
+  const crest =
+    PERSONA_CREST[user.persona] ?? PERSONA_CREST["Curious Traveler"];
+  ctx.fillStyle = crest.accentHex;
+  ctx.font = "700 32px system-ui, -apple-system, sans-serif";
+  ctx.fillText(`${user.persona.toUpperCase()}  ·  ${user.percentile}`, 104, 290);
+
+  // 6. Display Name (Wrap if long)
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "400 104px Georgia, serif";
+  const words = user.displayName.split(" ");
+  let line = "";
+  let y = 415;
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > 870 && line) {
+      ctx.fillText(line, 104, y);
+      line = word;
+      y += 108;
+    } else {
+      line = test;
+    }
   }
-  return code;
+  if (line) ctx.fillText(line, 104, y);
+
+  ctx.fillStyle = "#CBD5E1";
+  ctx.font = "italic 32px Georgia, serif";
+  ctx.fillText(crest.motto, 104, y + 66);
+
+  // 7. Stat Boxes
+  const boxTop = 760;
+  ctx.fillStyle = "rgba(8, 17, 29, 0.78)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 2;
+
+  // Left stat
+  ctx.beginPath();
+  ctx.roundRect(104, boxTop, 420, 290, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  // Right stat
+  ctx.beginPath();
+  ctx.roundRect(556, boxTop, 420, 290, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "600 24px system-ui, sans-serif";
+  ctx.fillText("TOTAL PERTEMUAN", 144, boxTop + 64);
+  ctx.fillText("SEPANJANG 2026", 596, boxTop + 64);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "400 118px Georgia, serif";
+  ctx.fillText(`${user.totalAll}x`, 144, boxTop + 195);
+
+  ctx.fillStyle = "#38BDF8";
+  ctx.fillText(`${user.total2026}x`, 596, boxTop + 195);
+
+  ctx.fillStyle = "#CBD5E1";
+  ctx.font = "500 24px system-ui, sans-serif";
+  ctx.fillText(`${user.totalInti} Inti · ${user.totalSamp} Sampingan`, 144, boxTop + 250);
+  ctx.fillText(`Cohort ${user.cohortYear}`, 596, boxTop + 250);
+
+  // 8. Favorite Language Box
+  const langTop = 1090;
+  ctx.fillStyle = "rgba(8, 17, 29, 0.78)";
+  ctx.beginPath();
+  ctx.roundRect(104, langTop, 872, 230, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "600 24px system-ui, sans-serif";
+  ctx.fillText("MEJA BAHASA FAVORIT", 144, langTop + 62);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 46px system-ui, sans-serif";
+  ctx.fillText(user.topGroup, 144, langTop + 132);
+  ctx.fillStyle = "#FCD34D";
+  ctx.font = "500 26px system-ui, sans-serif";
+  ctx.fillText(
+    user.languages.length > 0 ? user.languages.join("  ·  ") : "Komunitas Soekabahasa",
+    144,
+    langTop + 188
+  );
+
+  // 9. Award Box (if any)
+  if (user.awards.length > 0) {
+    const awTop = 1360;
+    ctx.fillStyle = "rgba(217, 155, 38, 0.18)";
+    ctx.strokeStyle = "rgba(252, 211, 77, 0.45)";
+    ctx.beginPath();
+    ctx.roundRect(104, awTop, 872, 210, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#FCD34D";
+    ctx.font = "700 24px system-ui, sans-serif";
+    ctx.fillText("★ HALL OF FAME · AWARDING 2026", 144, awTop + 60);
+    ctx.fillStyle = "#FEF3C7";
+    ctx.font = "600 32px system-ui, sans-serif";
+    ctx.fillText(user.awards[0], 144, awTop + 118);
+    if (user.awards[1]) {
+      ctx.font = "500 26px system-ui, sans-serif";
+      ctx.fillText(`+ ${user.awards[1]}`, 144, awTop + 166);
+    }
+  }
+
+  // 10. Footer
+  ctx.fillStyle = "#CBD5E1";
+  ctx.font = "italic 30px Georgia, serif";
+  ctx.fillText("The Polyglot Renaissance", 104, 1805);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#FCD34D";
+  ctx.font = "700 28px system-ui, sans-serif";
+  ctx.fillText("@soekabahasa", 976, 1805);
+
+  return canvas.toDataURL("image/png");
 }
 
 export default function PersonalWrap({
@@ -85,9 +248,7 @@ export default function PersonalWrap({
   participants: Participant[];
 }) {
   const [phoneInput, setPhoneInput] = useState("");
-  const [matchedUser, setMatchedUser] = useState<Participant | null>(
-    participants[0] ?? null
-  );
+  const [matchedUser, setMatchedUser] = useState<Participant>(participants[0]);
   const [isPreviewMode, setIsPreviewMode] = useState(true);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -95,13 +256,9 @@ export default function PersonalWrap({
   const [isDownloading, setIsDownloading] = useState(false);
   const [copiedCaption, setCopiedCaption] = useState(false);
 
-  const cardRef = useRef<HTMLDivElement>(null);
-
   const hashLookup = useMemo(() => {
     const map = new Map<string, Participant>();
-    for (const p of participants) {
-      map.set(p.idHash, p);
-    }
+    for (const p of participants) map.set(p.idHash, p);
     return map;
   }, [participants]);
 
@@ -112,6 +269,7 @@ export default function PersonalWrap({
       pick("Muhammad Rafli"),
       pick("Syifa Nur Rizki"),
       pick("Alka Fadilla Syarief"),
+      pick("Vivin Yulita Kurniasari"),
     ].filter((x): x is Participant => Boolean(x));
   }, [participants]);
 
@@ -121,7 +279,7 @@ export default function PersonalWrap({
     setNotFound(false);
 
     if (!phoneInput.trim()) {
-      setStatusMsg("Masukkan nomor HP / WhatsApp yang kamu pakai saat mendaftar.");
+      setStatusMsg("Ketik nomor WhatsApp saat daftar meetup.");
       return;
     }
 
@@ -129,11 +287,9 @@ export default function PersonalWrap({
     try {
       const { normalized, hash } = await hashPhoneNumber(phoneInput);
       if (!hash || normalized.length < 8) {
-        setStatusMsg("Format nomor HP kurang panjang. Contoh: 081234567890.");
-        setIsSearching(false);
+        setStatusMsg("Masukkan minimal 8 digit nomor HP (contoh: 0812...).");
         return;
       }
-
       const found = hashLookup.get(hash);
       if (found) {
         setMatchedUser(found);
@@ -142,117 +298,92 @@ export default function PersonalWrap({
       } else {
         setNotFound(true);
         setStatusMsg(
-          "Nomor ini belum ditemukan di data 2023–2026. Coba cek nomor WhatsApp lain yang pernah kamu daftarkan."
+          "Nomor belum ditemukan di data 2023–2026. Coba nomor WA lain yang pernah kamu pakai."
         );
       }
-    } catch {
-      setStatusMsg("Browser tidak mendukung Web Crypto SHA-256.");
     } finally {
       setIsSearching(false);
     }
   };
 
   const handleDownloadPng = async () => {
-    if (!cardRef.current || !matchedUser) return;
     setIsDownloading(true);
     try {
-      const dataUrl = await toPng(cardRef.current, {
-        cacheBust: true,
-        pixelRatio: 3,
-        backgroundColor: "#0B1622",
-      });
+      const dataUrl = await exportStoryCardCanvas(matchedUser);
       const link = document.createElement("a");
       const safeName = matchedUser.displayName
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "");
-      link.download = `SBWrap2026-${safeName || "card"}.png`;
+      link.download = `SBWrap2026-${safeName || "story"}.png`;
       link.href = dataUrl;
       link.click();
     } catch {
-      setStatusMsg(
-        "Gagal mengunduh PNG otomatis. Kamu bisa screenshot kartu 9:16 di samping untuk dibagikan."
-      );
+      setStatusMsg("Screenshot kartu 9:16 di layar untuk langsung upload ke IG Story.");
     } finally {
       setIsDownloading(false);
     }
   };
 
   const handleCopyCaption = async () => {
-    if (!matchedUser) return;
-    const caption = `Perjalananku di @soekabahasa — ${matchedUser.totalAll}x pertemuan (${matchedUser.percentile}) sebagai ${matchedUser.persona}! Favoritku di meja ${matchedUser.topGroup}. Cek milikmu di #SBWrap2026!`;
-    try {
+    const caption = `Perjalananku di @soekabahasa — ${matchedUser.totalAll}x pertemuan (${matchedUser.percentile}) sebagai ${matchedUser.persona}! Meja favoritku: ${matchedUser.topGroup}. Cek milikmu di #SBWrap2026!`;
+    if (navigator.clipboard) {
       await navigator.clipboard.writeText(caption);
       setCopiedCaption(true);
-      setTimeout(() => setCopiedCaption(false), 2200);
-    } catch {
-      setStatusMsg("Tidak bisa menyalin otomatis ke clipboard.");
+      setTimeout(() => setCopiedCaption(false), 2000);
     }
   };
 
-  const activeStyle =
-    PERSONA_STYLES[matchedUser?.persona ?? "Curious Traveler"] ??
-    PERSONA_STYLES["Curious Traveler"];
+  const crest =
+    PERSONA_CREST[matchedUser.persona] ?? PERSONA_CREST["Curious Traveler"];
 
   return (
     <section
       id="cek-wrap"
-      className="bg-[#0B1622] py-20 text-[#F8FAFC] sm:py-28"
+      className="renaissance-paper scroll-mt-16 py-16 text-slate-950 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Left Column: Lookup Form & Controls */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left Column: Concise Interactive Lookup */}
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-sky-400">
-              Bab 05 · Personal Wrap Card (9:16)
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#0284C7]">
+              Chapter V · Collectible Story Card
             </p>
-            <h2 className="mt-3 font-serif text-4xl leading-[1.06] tracking-tight text-white sm:text-6xl">
+            <h2 className="mt-1.5 font-serif text-4xl leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">
               Cek #SBWrap2026 Kamu.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Masukkan nomor WhatsApp yang kamu gunakan saat mendaftar meetup
-              Soekabahasa (2023–2026) untuk membuka kartu statistik personal
-              siap unggah ke Instagram Story atau Threads.
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              Ketik nomor WhatsApp pendaftaranmu untuk membuka kartu edisi{" "}
+              <em>Renaissance</em> (rasio 9:16) siap bagikan ke IG Story.
             </p>
 
-            {/* Lookup Form */}
-            <form onSubmit={handleLookup} className="mt-8 space-y-3">
-              <label
-                htmlFor="phone-lookup"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
-              >
-                Nomor HP / WhatsApp Pendaftaran
-              </label>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <div className="relative flex-1">
-                  <input
-                    id="phone-lookup"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    placeholder="Contoh: 081234567890 atau +62812..."
-                    value={phoneInput}
-                    onChange={(e) => setPhoneInput(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#122133] px-4 py-3.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
-                  />
-                </div>
+            <form onSubmit={handleLookup} className="mt-6 space-y-2.5">
+              <div className="flex flex-col gap-2.5 sm:flex-row">
+                <input
+                  id="phone-lookup"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="0812xxxx atau +62812xxxx"
+                  value={phoneInput}
+                  onChange={(e) => setPhoneInput(e.target.value)}
+                  className="w-full rounded-2xl border border-stone-300 bg-white px-4 py-3.5 text-sm font-medium text-slate-950 shadow-2xs placeholder:text-slate-400 focus:border-[#08111D] focus:outline-none focus:ring-2 focus:ring-[#08111D]/15"
+                />
                 <button
                   type="submit"
                   disabled={isSearching}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#08111D] px-6 py-3.5 text-sm font-bold text-amber-300 transition hover:bg-slate-900 disabled:opacity-60"
                 >
                   <Search className="h-4 w-4" />
-                  <span>{isSearching ? "Mencari..." : "Lihat Wrap Saya"}</span>
+                  <span>{isSearching ? "Mencari..." : "Buka Kartu"}</span>
                 </button>
               </div>
 
-              <p className="flex items-start gap-2 text-xs leading-relaxed text-slate-400">
-                <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                 <span>
-                  Privasi terjaga: nomor HP di-hash lokal di browser dengan{" "}
-                  <code className="text-slate-300">SHA-256</code> dan
-                  dicocokkan terhadap 477 data ter-anonymize. Tidak dikirim ke
-                  server mana pun.
+                  100% privat: dicocokkan lokal via <code>SHA-256</code> di
+                  browser, tanpa server.
                 </span>
               </p>
             </form>
@@ -260,30 +391,26 @@ export default function PersonalWrap({
             {statusMsg && (
               <div
                 role="status"
-                className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+                className={`mt-4 rounded-2xl border px-4 py-3 text-xs font-medium sm:text-sm ${
                   notFound
-                    ? "border-amber-400/30 bg-amber-400/10 text-amber-200"
-                    : "border-sky-400/30 bg-sky-400/10 text-sky-200"
+                    ? "border-amber-400/50 bg-amber-50 text-amber-900"
+                    : "border-sky-300 bg-sky-50 text-sky-900"
                 }`}
               >
                 {statusMsg}
               </div>
             )}
 
-            {/* Demo Preview Switcher */}
-            <div className="mt-10 rounded-2xl border border-white/10 bg-[#122133]/80 p-5">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                <span>Contoh Kartu (Preview Publik)</span>
+            {/* Quick Sample Presets */}
+            <div className="mt-7 rounded-2xl border border-stone-300/80 bg-white p-4">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                <span>Lihat Contoh Kartu</span>
               </div>
-              <p className="mt-1.5 text-xs text-slate-400">
-                Ingin lihat tampilan kartu dulu? Klik salah satu profil penerima
-                award di bawah ini:
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {demoPresets.map((preset) => {
                   const active =
-                    isPreviewMode && matchedUser?.idHash === preset.idHash;
+                    isPreviewMode && matchedUser.idHash === preset.idHash;
                   return (
                     <button
                       key={preset.idHash}
@@ -294,13 +421,13 @@ export default function PersonalWrap({
                         setNotFound(false);
                         setStatusMsg(null);
                       }}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                         active
-                          ? "bg-white text-slate-950"
-                          : "border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
+                          ? "bg-[#08111D] text-amber-300"
+                          : "bg-stone-100 text-slate-700 hover:bg-stone-200"
                       }`}
                     >
-                      {preset.displayName} ({preset.persona})
+                      {preset.displayName.split(" ").slice(0, 2).join(" ")}
                     </button>
                   );
                 })}
@@ -308,175 +435,148 @@ export default function PersonalWrap({
             </div>
           </div>
 
-          {/* Right Column: 9:16 Story Card & Export Actions */}
+          {/* Right Column: Museum-Grade 9:16 Renaissance Story Card */}
           <div className="flex flex-col items-center lg:col-span-6">
-            {matchedUser && (
-              <>
-                <div className="mb-3 flex items-center gap-2 text-xs text-slate-400">
+            <div className="relative flex aspect-[9/16] w-[320px] flex-col justify-between overflow-hidden rounded-[28px] border border-amber-300/35 bg-[#08111D] p-6 text-white shadow-[0_32px_80px_-18px_rgba(8,17,29,0.65)] sm:w-[350px] sm:p-7">
+              {/* Painted Renaissance Fresco Backdrop */}
+              <img
+                src="/art/story-card-fresco.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                className="pointer-events-none absolute inset-0 block h-full w-full object-cover opacity-65"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-radial from-[#08111D]/75 via-[#08111D]/55 to-[#08111D]/45" />
+
+              {/* Fine Golden Ratio Inner Hairline Frame */}
+              <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-amber-200/20" />
+
+              {/* Header */}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between border-b border-white/15 pb-2.5 font-mono text-[10px] uppercase tracking-[0.22em]">
+                  <span className="font-bold text-amber-300">Soekabahasa</span>
+                  <span className="text-slate-300">#SBWrap2026</span>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2">
                   <span
-                    className={`h-2 w-2 rounded-full ${
-                      isPreviewMode ? "bg-amber-400" : "bg-emerald-400"
-                    }`}
-                  />
-                  <span>
-                    {isPreviewMode
-                      ? `Mode Preview · ${matchedUser.displayName}`
-                      : `Kartu Kamu Ditemukan · ${matchedUser.displayName}`}
+                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${crest.pill}`}
+                  >
+                    {matchedUser.persona}
+                  </span>
+                  <span className="rounded-full bg-black/45 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-xs">
+                    {matchedUser.percentile}
                   </span>
                 </div>
 
-                {/* 9:16 Story Card Canvas */}
-                <div
-                  ref={cardRef}
-                  id="wrap-story-card"
-                  className="relative flex aspect-[9/16] w-[330px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-gradient-to-b from-[#0E1D2F] via-[#0B1622] to-[#081019] p-6 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] sm:w-[360px] sm:p-7"
-                >
-                  {/* Top Ambient Accent (subtle radial highlight, not heavy clutter) */}
-                  <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" />
-                  <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-amber-500/10 blur-3xl" />
+                <h3 className="mt-3.5 font-serif text-[2.2rem] leading-[1.02] tracking-tight text-white drop-shadow-sm">
+                  {matchedUser.displayName}
+                </h3>
+                <p className="mt-1 font-serif italic text-sm text-slate-200">
+                  {crest.motto}
+                </p>
+              </div>
 
-                  {/* Card Header */}
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-sky-400">
-                        Soekabahasa
-                      </span>
-                      <span className="font-mono text-[10px] font-semibold tracking-widest text-slate-400">
-                        #SBWrap2026
-                      </span>
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex rounded-full border px-3 py-1 text-[11px] font-semibold ${activeStyle.bg} ${activeStyle.border} ${activeStyle.text}`}
-                      >
-                        {matchedUser.persona}
-                      </span>
-                      <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-white">
-                        {matchedUser.percentile}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight text-white">
-                      {matchedUser.displayName}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      {activeStyle.tagline}
+              {/* Middle Sculptural Stats */}
+              <div className="relative z-10 space-y-2.5">
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="rounded-2xl border border-white/15 bg-[#08111D]/75 p-3 backdrop-blur-md">
+                    <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">
+                      Pertemuan
+                    </p>
+                    <p className="mt-0.5 font-serif text-4xl leading-none text-white tabular-nums">
+                      {matchedUser.totalAll}x
+                    </p>
+                    <p className="mt-1 text-[10px] text-slate-300 tabular-nums">
+                      {matchedUser.totalInti} Inti · {matchedUser.totalSamp} Samp
                     </p>
                   </div>
 
-                  {/* Card Main Stats */}
-                  <div className="relative z-10 space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                        <p className="text-[10px] uppercase tracking-wider text-slate-400">
-                          Total Pertemuan
-                        </p>
-                        <p className="mt-1 font-serif text-4xl text-white tabular-nums">
-                          {matchedUser.totalAll}x
-                        </p>
-                        <p className="mt-0.5 text-[10px] text-slate-400 tabular-nums">
-                          {matchedUser.totalInti} Inti · {matchedUser.totalSamp} Samp
-                        </p>
-                      </div>
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                        <p className="text-[10px] uppercase tracking-wider text-slate-400">
-                          Sepanjang 2026
-                        </p>
-                        <p className="mt-1 font-serif text-4xl text-sky-400 tabular-nums">
-                          {matchedUser.total2026}x
-                        </p>
-                        <p className="mt-0.5 text-[10px] text-slate-400 tabular-nums">
-                          Cohort {matchedUser.cohortYear}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[10px] uppercase tracking-wider text-slate-400">
-                          Meja Bahasa Favorit
-                        </p>
-                        <p className="text-[10px] text-slate-400">
-                          {formatEventCode(matchedUser.firstEvent)} →{" "}
-                          {formatEventCode(matchedUser.lastEvent)}
-                        </p>
-                      </div>
-                      <p className="mt-1 text-base font-bold text-white">
-                        {matchedUser.topGroup}
-                      </p>
-                      {matchedUser.languages.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {matchedUser.languages.map((lang) => (
-                            <span
-                              key={lang}
-                              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-medium text-slate-200"
-                            >
-                              {lang}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {matchedUser.awards.length > 0 && (
-                      <div className="rounded-2xl border border-amber-300/25 bg-amber-400/10 p-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-300">
-                          Awarding 2026
-                        </p>
-                        <ul className="mt-1 space-y-0.5 text-[11px] font-medium text-amber-100">
-                          {matchedUser.awards.slice(0, 3).map((aw) => (
-                            <li key={aw} className="truncate">
-                              ★ {aw}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] text-slate-400">
-                    <span>The Polyglot Renaissance</span>
-                    <span className="font-semibold text-slate-200">
-                      @soekabahasa
-                    </span>
+                  <div className="rounded-2xl border border-white/15 bg-[#08111D]/75 p-3 backdrop-blur-md">
+                    <p className="font-mono text-[9px] uppercase tracking-wider text-slate-400">
+                      Tahun 2026
+                    </p>
+                    <p className="mt-0.5 font-serif text-4xl leading-none text-sky-300 tabular-nums">
+                      {matchedUser.total2026}x
+                    </p>
+                    <p className="mt-1 text-[10px] text-slate-300 tabular-nums">
+                      Cohort {matchedUser.cohortYear}
+                    </p>
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="mt-5 flex w-full max-w-[360px] flex-col gap-2.5 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={handleDownloadPng}
-                    disabled={isDownloading}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-bold text-slate-950 transition hover:bg-slate-200 disabled:opacity-60"
-                  >
-                    <Download className="h-4 w-4" />
+                <div className="rounded-2xl border border-white/15 bg-[#08111D]/75 p-3 backdrop-blur-md">
+                  <div className="flex items-center justify-between font-mono text-[9px] uppercase text-slate-400">
+                    <span>Meja Favorit</span>
                     <span>
-                      {isDownloading ? "Menyiapkan PNG..." : "Download PNG (9:16)"}
+                      {formatEventShort(matchedUser.firstEvent)} →{" "}
+                      {formatEventShort(matchedUser.lastEvent)}
                     </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCopyCaption}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-semibold text-white transition hover:bg-white/10"
-                  >
-                    {copiedCaption ? (
-                      <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        <span>Tersalin!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" />
-                        <span>Salin Caption</span>
-                      </>
-                    )}
-                  </button>
+                  </div>
+                  <p className="mt-1 text-sm font-bold text-white">
+                    {matchedUser.topGroup}
+                  </p>
+                  {matchedUser.languages.length > 0 && (
+                    <p className="mt-1 text-[11px] text-amber-200">
+                      {matchedUser.languages.join(" · ")}
+                    </p>
+                  )}
                 </div>
-              </>
-            )}
+
+                {matchedUser.awards.length > 0 && (
+                  <div className="rounded-2xl border border-amber-300/40 bg-amber-400/15 p-2.5 backdrop-blur-md">
+                    <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber-200">
+                      ★ Awarding 2026
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] font-semibold text-white">
+                      {matchedUser.awards[0]}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Footer */}
+              <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-2.5 text-[10px]">
+                <span className="font-serif italic text-slate-200">
+                  The Polyglot Renaissance
+                </span>
+                <span className="font-mono font-bold text-amber-300">
+                  @soekabahasa
+                </span>
+              </div>
+            </div>
+
+            {/* Export Controls */}
+            <div className="mt-4 flex w-[320px] gap-2 sm:w-[350px]">
+              <button
+                type="button"
+                onClick={handleDownloadPng}
+                disabled={isDownloading}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#08111D] px-4 py-3 text-xs font-bold text-amber-300 transition hover:bg-slate-900 disabled:opacity-60"
+              >
+                <Download className="h-4 w-4" />
+                <span>
+                  {isDownloading ? "Membuat PNG..." : "Download Story (PNG)"}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyCaption}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-xs font-semibold text-slate-800 transition hover:bg-stone-100"
+              >
+                {copiedCaption ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-600" />
+                    <span>Disalin</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" />
+                    <span>Caption</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>

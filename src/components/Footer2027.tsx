@@ -25,64 +25,70 @@ export default function Footer2027() {
   return (
     <footer
       id="menuju-2027"
-      className="border-t border-slate-200 bg-[#FBFBF9] py-20 text-slate-900 sm:py-28"
+      className="scroll-mt-16 bg-[#08111D] pb-14 pt-6 text-white sm:pb-20 sm:pt-10"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 shadow-xs sm:p-12 md:p-16">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#0284C7]">
-            Bab 06 · Menuju 2027
-          </p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.06] tracking-tight text-slate-950 sm:text-6xl">
-            Sampai Bertemu di Meja Pertama Januari 2027.
-          </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Entah kamu sudah datang 30 kali atau baru pernah duduk sekali di
-            akhir 2026, selalu ada kursi kosong menunggumu di meetup berikutnya.
-            Bagikan kartumu dengan tagar{" "}
-            <span className="font-semibold text-slate-950">#SBWrap2026</span>{" "}
-            dan ajak temanmu bergabung!
-          </p>
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Full-Bleed Dawn of 2027 Renaissance Painting Card */}
+        <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-amber-300/25 p-6 shadow-2xl sm:min-h-[440px] sm:p-12">
+          <img
+            src="/art/dawn-2027.jpg"
+            alt="Lukisan fajar 2027 dengan dua cangkir kopi hangat di balkon klasik"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 block h-full w-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08111D] via-[#08111D]/65 to-[#08111D]/30" />
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="https://instagram.com/soekabahasa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B1622] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              <InstagramGlyph className="h-4 w-4" />
-              <span>Instagram @soekabahasa</span>
-            </a>
-            <a
-              href="https://instagram.com/soekabahasa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
-            >
-              <MessageCircle className="h-4 w-4 text-[#10B981]" />
-              <span>Gabung WhatsApp Community</span>
-            </a>
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="rounded-full border border-amber-300/35 bg-black/50 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.24em] text-amber-200 backdrop-blur-md">
+              Chapter VI · Dawn of MMXXVII
+            </span>
             <a
               href="#"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-slate-500 transition hover:text-slate-900"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md transition hover:bg-black/70"
             >
-              <ArrowUp className="h-4 w-4" />
-              <span>Kembali ke Atas</span>
+              <ArrowUp className="h-3.5 w-3.5" />
+              <span>Atas</span>
             </a>
+          </div>
+
+          <div className="relative z-10 mt-auto max-w-2xl pt-16">
+            <h2 className="font-serif text-4xl leading-[1.02] tracking-tight text-white sm:text-6xl">
+              Kursi Januari 2027 Menunggumu.
+            </h2>
+            <p className="mt-3 text-sm text-slate-200 sm:text-base">
+              Baru sekali mampir atau sudah 30x hadir — sampai jumpa di meja
+              berikutnya. Tag{" "}
+              <strong className="text-amber-300">#SBWrap2026</strong> &amp;{" "}
+              <strong className="text-white">@soekabahasa</strong>!
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="https://instagram.com/soekabahasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-xs font-bold text-slate-950 transition hover:bg-amber-200 sm:text-sm"
+              >
+                <InstagramGlyph className="h-4 w-4" />
+                <span>@soekabahasa</span>
+              </a>
+              <a
+                href="https://instagram.com/soekabahasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#08111D]/80 px-5 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-[#08111D] sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-400" />
+                <span>WhatsApp Community</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>
-            <span className="font-semibold text-slate-800">
-              Soekabahasa Editions · Wrap &apos;26
-            </span>{" "}
-            — The Polyglot Renaissance (Agu 2023 – Nov 2026)
-          </p>
-          <p>
-            477 peserta unik · 1.115 pendaftaran · 39 pertemuan · Data
-            ter-anonymize dengan SHA-256
-          </p>
+        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 font-mono text-[11px] text-slate-400 sm:flex-row">
+          <span>Soekabahasa Editions · Wrap &apos;26 — The Polyglot Renaissance</span>
+          <span>477 Jiwa · 1.115 Pendaftaran · 39 Pertemuan</span>
         </div>
       </div>
     </footer>

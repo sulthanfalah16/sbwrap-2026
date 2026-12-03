@@ -1,226 +1,259 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
+import PhotoLightbox, { COMMUNITY_PHOTOS } from "./PhotoLightbox";
 
-interface HeroPhoto {
-  src: string;
-  alt: string;
-  tag: string;
+interface CollageFrame {
+  photoIndex: number;
   top: string;
   left?: string;
   right?: string;
-  widthClass: string;
-  aspectClass: string;
+  sizeClass: string;
   speed: number;
-  rotate: string;
 }
 
-const HERO_PHOTOS: HeroPhoto[] = [
+/**
+ * Positioned across a 215vh scroll canvas so that:
+ * - Frames 0, 1, 2, 3 are immediately visible on the FIRST mobile & desktop screen (5%..34% of 215vh = 10vh..73vh)
+ * - Frames 4, 5, 6, 7 glide across the sticky #SBWrap2026 centerpiece as the user scrolls
+ * Clean architectural 0deg gallery rectangles inspired by Gregor Collienne reference.
+ */
+const COLLAGE_FRAMES: CollageFrame[] = [
   {
-    src: "/photos/meetup-1.jpg",
-    alt: "Sesi meja bahasa Soekabahasa di ruang galeri",
-    tag: "Meja Bahasa",
-    top: "8%",
-    left: "4%",
-    widthClass: "w-32 sm:w-48 md:w-64",
-    aspectClass: "aspect-[3/4]",
+    photoIndex: 0,
+    top: "5.5%",
+    left: "3.5%",
+    sizeClass: "w-[114px] h-[148px] sm:w-[185px] sm:h-[240px] md:w-[230px] md:h-[300px]",
     speed: -110,
-    rotate: "-2.5deg",
   },
   {
-    src: "/photos/meetup-2.jpg",
-    alt: "Foto bersama peserta Soekabahasa",
-    tag: "Weekend Meetup",
-    top: "15%",
-    right: "4%",
-    widthClass: "w-36 sm:w-56 md:w-76",
-    aspectClass: "aspect-[4/3]",
-    speed: -190,
-    rotate: "2deg",
+    photoIndex: 1,
+    top: "7.5%",
+    right: "3.5%",
+    sizeClass: "w-[138px] h-[104px] sm:w-[225px] sm:h-[168px] md:w-[290px] md:h-[216px]",
+    speed: -185,
   },
   {
-    src: "/photos/meetup-3.jpg",
-    alt: "Kebersamaan komunitas Soekabahasa setelah sesi",
-    tag: "Polyglot Circle",
+    photoIndex: 2,
     top: "33%",
+    left: "3.5%",
+    sizeClass: "w-[132px] h-[99px] sm:w-[215px] sm:h-[162px] md:w-[275px] md:h-[206px]",
+    speed: -220,
+  },
+  {
+    photoIndex: 4,
+    top: "35.5%",
+    right: "3.5%",
+    sizeClass: "w-[132px] h-[99px] sm:w-[230px] sm:h-[172px] md:w-[300px] md:h-[224px]",
+    speed: -155,
+  },
+  {
+    photoIndex: 3,
+    top: "50%",
+    left: "7%",
+    sizeClass: "w-[140px] h-[105px] sm:w-[220px] sm:h-[165px] md:w-[280px] md:h-[210px]",
+    speed: -250,
+  },
+  {
+    photoIndex: 5,
+    top: "55%",
+    right: "6%",
+    sizeClass: "w-[132px] h-[100px] sm:w-[215px] sm:h-[160px] md:w-[275px] md:h-[206px]",
+    speed: -195,
+  },
+  {
+    photoIndex: 6,
+    top: "71%",
     left: "8%",
-    widthClass: "w-36 sm:w-56 md:w-72",
-    aspectClass: "aspect-[4/3]",
-    speed: -240,
-    rotate: "1.5deg",
+    sizeClass: "w-[140px] h-[105px] sm:w-[230px] sm:h-[172px] md:w-[290px] md:h-[218px]",
+    speed: -170,
   },
   {
-    src: "/photos/meetup-5.jpg",
-    alt: "Antusiasme peserta di meetup Soekabahasa",
-    tag: "Full House",
-    top: "40%",
+    photoIndex: 7,
+    top: "76%",
     right: "7%",
-    widthClass: "w-36 sm:w-60 md:w-80",
-    aspectClass: "aspect-[4/3]",
-    speed: -160,
-    rotate: "-2deg",
-  },
-  {
-    src: "/photos/meetup-4.jpg",
-    alt: "Sesi diskusi bahasa di kafe",
-    tag: "Evening Session",
-    top: "57%",
-    left: "5%",
-    widthClass: "w-36 sm:w-56 md:w-72",
-    aspectClass: "aspect-[4/3]",
-    speed: -270,
-    rotate: "-1.5deg",
-  },
-  {
-    src: "/photos/meetup-6.jpg",
-    alt: "Peserta menyapa hangat di meja Soekabahasa",
-    tag: "2026 Moments",
-    top: "63%",
-    right: "5%",
-    widthClass: "w-36 sm:w-52 md:w-72",
-    aspectClass: "aspect-[4/3]",
-    speed: -210,
-    rotate: "2.5deg",
-  },
-  {
-    src: "/photos/meetup-7.jpg",
-    alt: "Dokumentasi akhir pertemuan Soekabahasa",
-    tag: "Community",
-    top: "78%",
-    left: "12%",
-    widthClass: "w-36 sm:w-56 md:w-76",
-    aspectClass: "aspect-[4/3]",
-    speed: -180,
-    rotate: "1.5deg",
-  },
-  {
-    src: "/photos/meetup-8.jpg",
-    alt: "Meetup penutup Soekabahasa 2026",
-    tag: "Closing '26",
-    top: "83%",
-    right: "10%",
-    widthClass: "w-36 sm:w-60 md:w-80",
-    aspectClass: "aspect-[4/3]",
-    speed: -260,
-    rotate: "-1.5deg",
+    sizeClass: "w-[142px] h-[106px] sm:w-[235px] sm:h-[176px] md:w-[305px] md:h-[228px]",
+    speed: -235,
   },
 ];
 
-function ParallaxPhotoCard({
-  photo,
+function FloatingPhoto({
+  frame,
   scrollYProgress,
+  onOpen,
 }: {
-  photo: HeroPhoto;
+  frame: CollageFrame;
   scrollYProgress: ReturnType<typeof useScroll>["scrollYProgress"];
+  onOpen: (index: number) => void;
 }) {
-  const y = useTransform(scrollYProgress, [0, 1], [40, photo.speed]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, frame.speed]);
+  const photo = COMMUNITY_PHOTOS[frame.photoIndex];
 
   return (
-    <motion.figure
+    <motion.button
+      type="button"
+      onClick={() => onOpen(frame.photoIndex)}
       style={{
-        top: photo.top,
-        left: photo.left,
-        right: photo.right,
+        top: frame.top,
+        left: frame.left,
+        right: frame.right,
         y,
-        rotate: photo.rotate,
       }}
-      className={`group absolute ${photo.widthClass} ${photo.aspectClass} rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] ring-1 ring-white/15 bg-[#122133] pointer-events-auto`}
+      aria-label={`Lihat foto ${photo.title}`}
+      className={`group pointer-events-auto absolute block overflow-hidden rounded-lg sm:rounded-xl border border-white/20 bg-[#101E30] p-0 text-left shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8)] transition-transform duration-500 hover:z-30 hover:scale-[1.04] focus:outline-none focus:ring-2 focus:ring-amber-300 ${frame.sizeClass}`}
     >
-      <Image
+      <img
         src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes="(max-width: 640px) 160px, (max-width: 1024px) 240px, 320px"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        priority={photo.src === "/photos/meetup-1.jpg" || photo.src === "/photos/meetup-2.jpg"}
+        alt={photo.title}
+        loading="eager"
+        decoding="async"
+        className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      <figcaption className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium tracking-wide text-white/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span>{photo.tag}</span>
-        <span className="text-white/70">Soekabahasa</span>
-      </figcaption>
-    </motion.figure>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-90" />
+      <span className="pointer-events-none absolute bottom-1.5 left-2 right-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-white/90 sm:bottom-2.5 sm:left-3 sm:right-3 sm:text-[10px]">
+        <span className="truncate">{photo.tag}</span>
+        <span className="hidden text-amber-300 sm:inline">Zoom +</span>
+      </span>
+    </motion.button>
   );
 }
 
 export default function HeroParallax() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [editionHover, setEditionHover] = useState(false);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
-  const titleScale = useTransform(scrollYProgress, [0, 0.75, 1], [1, 0.96, 0.9]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.72, 0.96], [1, 1, 0.15]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.8, 1], [1, 0.95, 0.88]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.72, 0.96], [1, 1, 0.1]);
 
   return (
-    <section
-      ref={containerRef}
-      aria-label="Hero #SBWrap2026"
-      className="relative h-[245vh] bg-[#0B1622] text-[#F8FAFC] overflow-x-clip"
-    >
-      {/* Top Editorial Bar */}
-      <header className="relative z-30 mx-auto flex max-w-7xl items-center justify-between px-5 pt-6 sm:px-8">
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-400">
-            Soekabahasa
-          </span>
-          <span className="hidden h-3 w-px bg-white/20 sm:inline-block" />
-          <span className="hidden text-xs tracking-wide text-slate-400 sm:inline-block">
-            Editions · Wrap &apos;26
-          </span>
-        </div>
-        <a
-          href="#cek-wrap"
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-100 backdrop-blur-sm transition hover:border-sky-400/50 hover:bg-white/10"
-        >
-          <span>Cek Wrap Kamu</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </header>
+    <>
+      <section
+        ref={containerRef}
+        aria-label="Hero #SBWrap2026"
+        className="relative h-[215vh] bg-[#08111D] text-[#F8FAFC]"
+      >
+        {/* Top Bar */}
+        <header className="relative z-30 mx-auto flex max-w-7xl items-center justify-between px-4 pt-5 sm:px-8 sm:pt-6">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-amber-300">
+              Soekabahasa
+            </span>
+            <span className="h-3 w-px bg-white/20" />
+            <span className="font-serif italic text-sm text-slate-300">
+              Editions &apos;26
+            </span>
+          </div>
+          <a
+            href="#cek-wrap"
+            className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-300/15 px-3.5 py-1.5 text-xs font-semibold text-amber-100 backdrop-blur-md transition hover:bg-amber-300/25 sm:px-4"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            <span>Cek Wrap Kamu</span>
+          </a>
+        </header>
 
-      {/* LAYER BELAKANG: Sticky Centered Typography (inspired by kolase_reference.mp4 & Shopify Editions) */}
-      <div className="sticky top-0 z-10 flex h-screen flex-col items-center justify-center px-6 text-center pointer-events-none">
-        <motion.div
-          style={{ scale: titleScale, opacity: titleOpacity }}
-          className="max-w-4xl"
-        >
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-400 sm:text-xs">
-            Soekabahasa Editions · 2023–2026
-          </p>
-          <h1 className="font-serif text-[3.5rem] leading-[0.95] tracking-[-0.02em] text-white sm:text-8xl md:text-[9.5rem] select-none">
-            #SBWrap2026
-          </h1>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
-            <span className="font-serif italic text-lg text-white sm:text-xl">
-              The Polyglot Renaissance
-            </span>{" "}
-            — 477 jiwa, 1.115 pendaftaran, 39 pertemuan yang selalu jadi tempat pulang.
-          </p>
-        </motion.div>
-
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-slate-400">
-          <span>Scroll untuk menjelajah</span>
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-sky-400" />
-        </div>
-      </div>
-
-      {/* LAYER DEPAN: Scrolling Parallax Photo Collage */}
-      <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1440px]">
-        {HERO_PHOTOS.map((photo) => (
-          <ParallaxPhotoCard
-            key={photo.src}
-            photo={photo}
-            scrollYProgress={scrollYProgress}
+        {/* STICKY CENTERPIECE (Layer Behind Scrolling Collage) */}
+        <div className="sticky top-0 z-10 flex h-svh flex-col items-center justify-center overflow-hidden px-4 text-center pointer-events-none">
+          {/* Painted Renaissance Celestial Sky Backdrop */}
+          <img
+            src="/art/story-card-fresco.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-screen"
           />
-        ))}
-      </div>
+          <div className="pointer-events-none absolute inset-0 bg-radial from-[#08111D]/40 via-[#08111D]/75 to-[#08111D]" />
 
-      {/* Bottom smooth gradient transition into editorial light body */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-b from-transparent to-[#FBFBF9]" />
-    </section>
+          {/* Golden Ratio Geometric Rings (Shopify Winter '26 homage) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 800 800"
+            className="pointer-events-none absolute h-[520px] w-[520px] text-amber-200/12 sm:h-[740px] sm:w-[740px]"
+          >
+            <circle cx="400" cy="400" r="320" fill="none" stroke="currentColor" strokeWidth="1" />
+            <circle cx="400" cy="400" r="198" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+            <line x1="80" y1="400" x2="720" y2="400" stroke="currentColor" strokeWidth="0.75" />
+            <line x1="400" y1="80" x2="400" y2="720" stroke="currentColor" strokeWidth="0.75" />
+          </svg>
+
+          <motion.div
+            style={{ scale: titleScale, opacity: titleOpacity }}
+            className="relative z-10 max-w-3xl rounded-3xl px-4 py-5"
+          >
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.34em] text-amber-300/90 sm:text-xs">
+              Edition MMXXVI · Agu 2023 – Nov 2026
+            </p>
+
+            <h1 className="mt-2 font-serif text-[3.35rem] leading-[0.92] tracking-[-0.02em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] sm:text-8xl md:text-[9.5rem] select-none">
+              #SBWrap2026
+            </h1>
+
+            {/* Interactive Edition Title (Shopify Winter '26 Easter Egg style) */}
+            <button
+              type="button"
+              onMouseEnter={() => setEditionHover(true)}
+              onMouseLeave={() => setEditionHover(false)}
+              onClick={() => setEditionHover((v) => !v)}
+              className="pointer-events-auto mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#08111D]/75 px-4 py-1.5 backdrop-blur-md transition hover:border-amber-300/40"
+            >
+              <span className="font-serif italic text-base text-amber-200 sm:text-xl">
+                {editionHover
+                  ? "EN · 日本語 · 中文 · DE · 한국어 · FR · EO"
+                  : "The Polyglot Renaissance"}
+              </span>
+            </button>
+
+            {/* Ultra-concise visual stat strip instead of long paragraph */}
+            <div className="mt-4 flex items-center justify-center gap-4 font-mono text-[11px] tracking-wider text-slate-300 sm:gap-6 sm:text-xs">
+              <span>
+                <strong className="text-white">477</strong> JIWA
+              </span>
+              <span className="text-amber-400/60">✦</span>
+              <span>
+                <strong className="text-white">1.115</strong> CERITA
+              </span>
+              <span className="text-amber-400/60">✦</span>
+              <span>
+                <strong className="text-white">39</strong> PERTEMUAN
+              </span>
+            </div>
+          </motion.div>
+
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-[#08111D]/80 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300 backdrop-blur-sm">
+            <span>Scroll atau tap foto</span>
+            <ArrowDown className="h-3 w-3 animate-bounce text-amber-300" />
+          </div>
+        </div>
+
+        {/* FOREGROUND COLLAGE LAYER */}
+        <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1440px] overflow-hidden">
+          {COLLAGE_FRAMES.map((frame) => (
+            <FloatingPhoto
+              key={frame.photoIndex}
+              frame={frame}
+              scrollYProgress={scrollYProgress}
+              onOpen={setLightboxIdx}
+            />
+          ))}
+        </div>
+
+        {/* Transition into Renaissance Parchment */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-b from-transparent to-[#F9F7F2]" />
+      </section>
+
+      <PhotoLightbox
+        activeIndex={lightboxIdx}
+        onSelect={setLightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+      />
+    </>
   );
 }
