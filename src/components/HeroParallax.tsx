@@ -196,7 +196,7 @@ export default function HeroParallax({
             style={{ scale: stageScale, opacity: stageOpacity }}
             className="relative z-10 flex w-full max-w-[820px] flex-col items-center pt-10 sm:pt-12"
           >
-            {/* Floating Chat Icon anchored right above the Cherub Statue */}
+            {/* Floating Chat Icon anchored tightly above the Cherub Statue */}
             <motion.img
               src="/new-assets/cover/icon-chat.webp"
               alt="Ikon diskusi komunitas"
@@ -206,7 +206,7 @@ export default function HeroParallax({
                 opacity: { duration: 0.5 },
                 y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="pointer-events-none relative z-20 mb-2 h-auto w-9 select-none sm:mb-3 sm:w-12 md:w-14"
+              className="pointer-events-none relative z-20 -mb-2 h-auto w-9 select-none sm:-mb-3 sm:w-12 md:w-14"
             />
 
             {/* Cherub + Surrounding Floating Icons + Lower Cloud/Mist Layers */}
@@ -246,32 +246,34 @@ export default function HeroParallax({
                 className="pointer-events-none relative z-10 h-auto w-[285px] select-none sm:w-[410px] md:w-[475px]"
               />
 
-              {/* Soft White Mist Glow across the lower half of the cherub & behind #SBWRAP2026 */}
-              <img
-                src="/new-assets/cover/glow.webp"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                className="pointer-events-none absolute -bottom-10 left-1/2 z-20 h-auto w-[155%] max-w-[980px] -translate-x-1/2 select-none opacity-95 [mask-image:radial-gradient(ellipse_at_center,black_52%,transparent_80%)] sm:-bottom-14 sm:w-[140%]"
-              />
-
-              {/* Billowing White Clouds wrapping the lower cherub, wordmark & CTA on both mobile and desktop */}
-              <img
-                src="/new-assets/cover/clouds.webp"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                className="pointer-events-none absolute -bottom-12 left-1/2 z-20 h-auto w-[134%] max-w-none -translate-x-1/2 select-none opacity-100 sm:-bottom-16 sm:w-screen"
-              />
+              {/* Sculpted Cumulus Cloud Bank across the lower cherub, wordmark & CTA */}
               <img
                 src="/new-assets/chapter-2/clouds.webp"
                 alt=""
                 aria-hidden="true"
                 loading="eager"
                 decoding="async"
-                className="pointer-events-none absolute -bottom-14 left-1/2 z-20 h-auto w-[142%] max-w-[1020px] -translate-x-1/2 select-none opacity-70 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] sm:-bottom-20 sm:w-[125%]"
+                className="pointer-events-none absolute -bottom-16 left-1/2 z-20 h-auto w-[148%] max-w-[1100px] -translate-x-1/2 select-none opacity-95 [mask-image:radial-gradient(ellipse_at_center,black_48%,transparent_80%)] sm:-bottom-20 sm:w-[138%]"
+              />
+
+              {/* Soft White Mist Glow behind #SBWRAP2026 for crisp maroon lettering */}
+              <img
+                src="/new-assets/cover/glow.webp"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute -bottom-10 left-1/2 z-20 h-auto w-[155%] max-w-[980px] -translate-x-1/2 select-none opacity-90 [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_80%)] sm:-bottom-14 sm:w-[140%]"
+              />
+
+              {/* Original Cover Left & Right Billowing Clouds */}
+              <img
+                src="/new-assets/cover/clouds.webp"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute -bottom-12 left-1/2 z-20 h-auto w-[136%] max-w-none -translate-x-1/2 select-none opacity-100 sm:-bottom-16 sm:w-screen"
               />
             </div>
 

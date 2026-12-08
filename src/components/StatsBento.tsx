@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import type { SummaryData } from "@/types/wrap";
 
 function AnimatedNumber({
@@ -54,95 +54,19 @@ const ERA_BADGES: Record<number, { title: string; highlight: string }> = {
   2026: { title: "Polyglot Renaissance", highlight: "63,7% wajah lama" },
 };
 
-const LANGUAGE_CARDS_2026 = [
-  {
-    name: "English",
-    native: "Beginner · Intermediate · Advanced",
-    count: 167,
-    description:
-      "Terbagi dalam Beginner (54), Intermediate (71), dan Advanced (42) sepanjang 2026 sebagai meja diskusi utama.",
-  },
-  {
-    name: "Japanese",
-    native: "日本語",
-    count: 31,
-    description:
-      "Meja Non-English terpopuler di 2026 dengan diskusi budaya, percakapan harian, dan komunitas penutur yang solid.",
-  },
-  {
-    name: "Mandarin",
-    native: "中文",
-    count: 26,
-    description:
-      "Konsisten jadi favorit penutur lintas level di 2026 sejak tahun-tahun awal berdirinya Soekabahasa.",
-  },
-  {
-    name: "German",
-    native: "Deutsch · Debut 2026",
-    count: 26,
-    description:
-      "Debut perdana di 2026 yang langsung melesat menyamai Mandarin sebagai salah satu meja Non-English teramai.",
-  },
-  {
-    name: "Korean",
-    native: "한국어",
-    count: 12,
-    description:
-      "Bangkit aktif kembali di 2026 bersama antusiasme peserta baru maupun wajah lama pencinta bahasa Korea.",
-  },
-  {
-    name: "French & Esperanto",
-    native: "Français · Esperanto",
-    count: 11,
-    description:
-      "French (7 pendaftar) serta debut perdana meja Esperanto (4 pendaftar) yang memperkaya keragaman bahasa 2026.",
-  },
-];
-
-const LANGUAGE_CARDS_ALL_TIME = [
-  {
-    name: "English",
-    native: "Beginner · Intermediate · Advanced",
-    count: 662,
-    description:
-      "Total 2023-2026: Intermediate (283), Advanced (200), dan Beginner (179) menjadi fondasi pertemuan rutin.",
-  },
-  {
-    name: "Japanese",
-    native: "日本語",
-    count: 88,
-    description:
-      "Total pendaftaran sepanjang masa terbanyak kedua, aktif hampir di setiap musim pertemuan Soekabahasa.",
-  },
-  {
-    name: "Mandarin",
-    native: "中文",
-    count: 87,
-    description:
-      "Hanya terpaut 1 pendaftar dari Japanese sepanjang 2023-2026, menjaga nyala percakapan bahasa Mandarin.",
-  },
-  {
-    name: "French",
-    native: "Français",
-    count: 35,
-    description:
-      "Hadir lintas tahun sejak masa awal komunitas untuk penutur bahasa Prancis berbagai tingkat kemahiran.",
-  },
-  {
-    name: "German & Korean",
-    native: "Deutsch (26) · 한국어 (17)",
-    count: 43,
-    description:
-      "Dua meja dengan pertumbuhan tercepat di 2026 yang mendorong lonjakan porsi Non-English hingga 38,8%.",
-  },
-  {
-    name: "Bahasa Daerah & Esperanto",
-    native: "Sunda (7) · Esperanto (4) · Jawa (1)",
-    count: 12,
-    description:
-      "Ruang eksplorasi unik dari bahasa nusantara hingga bahasa internasional Esperanto di meja Soekabahasa.",
-  },
-];
+const LANG_GLYPHS: Record<string, { glyph: string; native: string }> = {
+  "English Intermediate": { glyph: "En", native: "Intermediate" },
+  "English Beginner": { glyph: "Aa", native: "Beginner" },
+  "English Advanced": { glyph: "Æ", native: "Advanced" },
+  Japanese: { glyph: "あ", native: "日本語" },
+  Mandarin: { glyph: "文", native: "中文" },
+  German: { glyph: "Ä", native: "Deutsch" },
+  Korean: { glyph: "한", native: "한국어" },
+  French: { glyph: "Ç", native: "Français" },
+  Esperanto: { glyph: "Ĝ", native: "Esperanto" },
+  Sundanese: { glyph: "ᮞ", native: "Basa Sunda" },
+  Javanese: { glyph: "ꦗ", native: "Basa Jawa" },
+};
 
 export default function StatsBento({
   data,
@@ -159,8 +83,9 @@ export default function StatsBento({
     data.yearly[data.yearly.length - 1];
   const activeYear =
     data.yearly.find((y) => y.year === selectedYear) ?? year2026;
-  const languageCards =
-    langTab === "2026" ? LANGUAGE_CARDS_2026 : LANGUAGE_CARDS_ALL_TIME;
+  const activeLanguages =
+    langTab === "2026" ? data.languages2026 : data.languagesAllTime;
+  const maxLangCount = Math.max(...activeLanguages.map((l) => l.count), 1);
 
   const ringRadius = 50;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -513,7 +438,7 @@ export default function StatsBento({
                     Pintu Masuk Peserta Baru 2026
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
+                    <div className="flex flex-col justify-center rounded-2xl bg-[#f6f2e9] px-5 py-4 text-[#000000]">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #1 Instagram
                       </span>
@@ -525,7 +450,7 @@ export default function StatsBento({
                       </span>
                     </div>
 
-                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
+                    <div className="flex flex-col justify-center rounded-2xl bg-[#f6f2e9] px-5 py-4 text-[#000000]">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #2 Teman &amp; Kenalan
                       </span>
@@ -537,7 +462,7 @@ export default function StatsBento({
                       </span>
                     </div>
 
-                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
+                    <div className="flex flex-col justify-center rounded-2xl bg-[#f6f2e9] px-5 py-4 text-[#000000]">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #3 Threads &amp; Sosmed
                       </span>
@@ -554,17 +479,17 @@ export default function StatsBento({
             </div>
           </div>
 
-          {/* Full-Width Black Section with 2026/All-Time Toggle & 6 Cream Rounded Language Cards */}
+          {/* Full-Width Black Section with 2026/All-Time Toggle & Alphabet-Glyph Language Cards */}
           <div className="bg-[#000000] px-4 py-12 sm:px-8 sm:py-20">
             <div className="mx-auto mb-7 flex max-w-5xl items-center justify-between gap-3">
               <p className="font-secondary italic text-base text-[#f6f2e9]/85 sm:text-lg">
                 Sebaran Pendaftar per Meja Bahasa
               </p>
-              <div className="inline-flex rounded-full border border-white/25 bg-white/5 p-1">
+              <div className="inline-flex shrink-0 rounded-full border border-white/25 bg-white/5 p-1">
                 <button
                   type="button"
                   onClick={() => setLangTab("2026")}
-                  className={`font-primary rounded-full px-4 py-1.5 text-xs transition ${
+                  className={`font-primary whitespace-nowrap rounded-full px-4 py-1.5 text-xs transition ${
                     langTab === "2026"
                       ? "bg-[#f6f2e9] text-[#000000]"
                       : "text-white/80 hover:text-white"
@@ -575,7 +500,7 @@ export default function StatsBento({
                 <button
                   type="button"
                   onClick={() => setLangTab("all")}
-                  className={`font-primary rounded-full px-4 py-1.5 text-xs transition ${
+                  className={`font-primary whitespace-nowrap rounded-full px-4 py-1.5 text-xs transition ${
                     langTab === "all"
                       ? "bg-[#f6f2e9] text-[#000000]"
                       : "text-white/80 hover:text-white"
@@ -586,30 +511,69 @@ export default function StatsBento({
               </div>
             </div>
 
-            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
-              {languageCards.map((lang) => (
-                <article
-                  key={`${langTab}-${lang.name}`}
-                  className="flex flex-col justify-between rounded-[36px] bg-[#f6f2e9] p-7 text-[#000000] shadow-lg sm:p-8"
-                >
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-primary text-xl text-[#000000] sm:text-2xl">
-                        {lang.name}
-                      </h3>
-                      <span className="font-primary shrink-0 text-lg text-[#3d0c0f] tabular-nums sm:text-xl">
-                        {lang.count} Pendaftar
+            <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+              {activeLanguages.map((item) => {
+                const glyphInfo = LANG_GLYPHS[item.group] ?? {
+                  glyph: item.group.slice(0, 2),
+                  native: item.group,
+                };
+                const pct = Math.max((item.count / maxLangCount) * 100, 6);
+                const isEnglish = item.group.startsWith("English");
+                const isBreakout =
+                  langTab === "2026" &&
+                  (item.group === "German" ||
+                    item.group === "Korean" ||
+                    item.group === "Esperanto");
+
+                return (
+                  <article
+                    key={`${langTab}-${item.group}`}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#f6f2e9] p-4 text-[#000000] shadow-lg transition hover:-translate-y-0.5 sm:p-5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span
+                        className={`font-secondary text-3xl leading-none sm:text-4xl ${
+                          isEnglish ? "text-[#000000]" : "text-[#3d0c0f]"
+                        }`}
+                      >
+                        {glyphInfo.glyph}
+                      </span>
+                      <span className="font-primary text-2xl text-[#000000] tabular-nums sm:text-3xl">
+                        {item.count}
                       </span>
                     </div>
-                    <p className="font-secondary mt-0.5 text-sm italic text-[#3d0c0f]">
-                      {lang.native}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#000000]/85 sm:text-[15px]">
-                      {lang.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="mt-5">
+                      <p className="font-primary truncate text-xs text-[#000000] sm:text-sm">
+                        {item.group.replace("English ", "EN · ")}
+                      </p>
+                      <div className="mt-1 flex items-center justify-between gap-1">
+                        <span className="font-secondary truncate italic text-xs text-[#3d0c0f]/80">
+                          {glyphInfo.native}
+                        </span>
+                        {isBreakout && (
+                          <span className="shrink-0 rounded-full bg-[#3d0c0f] px-2 py-0.5 text-[10px] font-semibold text-[#f6f2e9]">
+                            {item.group === "German" || item.group === "Esperanto"
+                              ? "Debut ★"
+                              : "Rise"}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#3d0c0f]/15">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${pct}%` }}
+                          transition={{ duration: 0.55 }}
+                          className={`h-full rounded-full ${
+                            isEnglish ? "bg-[#000000]" : "bg-[#3d0c0f]"
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
