@@ -164,25 +164,13 @@ export default function HeroParallax({
         className="relative h-[220vh] bg-[#ebe4d8] text-[#3d0c0f]"
       >
         {/* Top Navigation Bar */}
-        <header className="relative z-30 mx-auto flex w-full max-w-7xl items-start justify-between px-5 pt-5 sm:px-10 sm:pt-7">
+        <header className="relative z-30 mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
           <a
             href="#prolog"
-            className="font-primary pt-1 text-base text-[#000000] sm:text-xl md:text-[22px]"
+            className="font-primary text-base text-[#000000] sm:text-xl md:text-[22px]"
           >
             SOEKABAHASA
           </a>
-
-          <motion.img
-            src="/new-assets/cover/icon-chat.webp"
-            alt="Ikon diskusi komunitas"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: [0, -4, 0] }}
-            transition={{
-              opacity: { duration: 0.5 },
-              y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
-            }}
-            className="mt-1 h-auto w-9 select-none sm:mt-1.5 sm:w-12 md:w-14"
-          />
 
           <button
             type="button"
@@ -203,53 +191,89 @@ export default function HeroParallax({
             decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
-          <img
-            src="/new-assets/cover/clouds.webp"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[86%] w-full object-cover object-bottom"
-          />
-          <img
-            src="/new-assets/cover/glow.webp"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] w-full object-cover object-bottom"
-          />
 
           <motion.div
             style={{ scale: stageScale, opacity: stageOpacity }}
-            className="relative z-10 flex w-full max-w-[820px] flex-col items-center pt-6 sm:pt-10"
+            className="relative z-10 flex w-full max-w-[820px] flex-col items-center pt-10 sm:pt-12"
           >
-            {/* Floating Left Translation Icon (A/文) */}
+            {/* Floating Chat Icon anchored right above the Cherub Statue */}
             <motion.img
-              src="/new-assets/cover/icon-translate.webp"
-              alt="Simbol multibahasa"
-              animate={{ y: [0, -7, 0] }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute left-[6%] top-[46%] z-20 h-auto w-11 select-none sm:left-[13%] sm:top-[46%] sm:w-16 md:left-[15%] md:w-[70px]"
+              src="/new-assets/cover/icon-chat.webp"
+              alt="Ikon diskusi komunitas"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: [0, -5, 0] }}
+              transition={{
+                opacity: { duration: 0.5 },
+                y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="pointer-events-none relative z-20 mb-2 h-auto w-9 select-none sm:mb-3 sm:w-12 md:w-14"
             />
 
-            {/* Floating Right EN Icon */}
-            <motion.img
-              src="/new-assets/cover/icon-en.webp"
-              alt="Simbol English"
-              animate={{ y: [0, 7, 0] }}
-              transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute right-[6%] top-[14%] z-20 h-auto w-13 select-none sm:right-[10%] sm:top-[24%] sm:w-18 md:right-[11%] md:w-[86px]"
-            />
+            {/* Cherub + Surrounding Floating Icons + Lower Cloud/Mist Layers */}
+            <div className="relative flex w-full flex-col items-center">
+              {/* Floating Left Translation Icon (A/文) */}
+              <motion.img
+                src="/new-assets/cover/icon-translate.webp"
+                alt="Simbol multibahasa"
+                animate={{ y: [0, -7, 0] }}
+                transition={{
+                  duration: 4.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="pointer-events-none absolute left-[4%] top-[44%] z-20 h-auto w-11 select-none sm:left-[12%] sm:top-[44%] sm:w-16 md:left-[15%] md:w-[70px]"
+              />
 
-            {/* Renaissance Cherub Sculpture */}
-            <img
-              src="/new-assets/cover/cherub.webp"
-              alt="Patung cherub Renaissance Soekabahasa"
-              loading="eager"
-              decoding="async"
-              className="pointer-events-none relative z-10 h-auto w-[285px] select-none sm:w-[410px] md:w-[475px]"
-            />
+              {/* Floating Right EN Icon */}
+              <motion.img
+                src="/new-assets/cover/icon-en.webp"
+                alt="Simbol English"
+                animate={{ y: [0, 7, 0] }}
+                transition={{
+                  duration: 5.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="pointer-events-none absolute right-[4%] top-[8%] z-20 h-auto w-13 select-none sm:right-[10%] sm:top-[16%] sm:w-18 md:right-[11%] md:w-[86px]"
+              />
+
+              {/* Renaissance Cherub Sculpture */}
+              <img
+                src="/new-assets/cover/cherub.webp"
+                alt="Patung cherub Renaissance Soekabahasa"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none relative z-10 h-auto w-[285px] select-none sm:w-[410px] md:w-[475px]"
+              />
+
+              {/* Soft White Mist Glow across the lower half of the cherub & behind #SBWRAP2026 */}
+              <img
+                src="/new-assets/cover/glow.webp"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute -bottom-10 left-1/2 z-20 h-auto w-[155%] max-w-[980px] -translate-x-1/2 select-none opacity-95 [mask-image:radial-gradient(ellipse_at_center,black_52%,transparent_80%)] sm:-bottom-14 sm:w-[140%]"
+              />
+
+              {/* Billowing White Clouds wrapping the lower cherub, wordmark & CTA on both mobile and desktop */}
+              <img
+                src="/new-assets/cover/clouds.webp"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute -bottom-12 left-1/2 z-20 h-auto w-[134%] max-w-none -translate-x-1/2 select-none opacity-100 sm:-bottom-16 sm:w-screen"
+              />
+              <img
+                src="/new-assets/chapter-2/clouds.webp"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                decoding="async"
+                className="pointer-events-none absolute -bottom-14 left-1/2 z-20 h-auto w-[142%] max-w-[1020px] -translate-x-1/2 select-none opacity-70 mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] sm:-bottom-20 sm:w-[125%]"
+              />
+            </div>
 
             {/* Overlapping #SBWRAP2026 Calligraphic Wordmark & Quick Start CTA */}
             <div className="relative z-30 -mt-24 flex w-full flex-col items-center sm:-mt-36 md:-mt-44">

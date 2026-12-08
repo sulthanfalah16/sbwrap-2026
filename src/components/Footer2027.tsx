@@ -53,7 +53,7 @@ export default function Footer2027({
       {/* Centered Rounded Cream Card + Overlapping Winged Renaissance Angel */}
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[36px] border-[2.5px] border-white bg-[#f6f2e9] p-7 text-[#3d0c0f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] sm:min-h-[470px] sm:rounded-[52px] sm:p-14 md:min-h-[520px] md:p-16">
-          <div className="relative z-20 max-w-2xl pb-44 sm:pb-12">
+          <div className="relative z-20 max-w-2xl pb-32 sm:pb-36 md:pb-36 lg:pb-12">
             <p className="font-secondary text-sm font-bold tracking-tight text-[#3d0c0f]/80 sm:text-base">
               CHAPTER VI · [MENUJU 2027]
             </p>
@@ -113,13 +113,13 @@ export default function Footer2027({
             </div>
           </div>
 
-          {/* Winged Renaissance Angel Sculpture at Bottom-Right */}
+          {/* Winged Renaissance Angel Sculpture lowered half-body at Bottom-Right */}
           <img
             src="/new-assets/chapter-5/angel.webp"
             alt="Patung malaikat Renaissance Soekabahasa"
             loading="lazy"
             decoding="async"
-            className="pointer-events-none absolute -bottom-3 -right-4 z-10 h-auto w-[190px] select-none sm:-bottom-5 sm:-right-2 sm:w-[330px] md:w-[400px]"
+            className="pointer-events-none absolute bottom-0 -right-4 z-10 h-auto w-[195px] translate-y-[45%] select-none sm:-right-4 sm:w-[275px] sm:translate-y-[50%] md:-right-3 md:w-[330px] md:translate-y-[49%] lg:-right-2 lg:w-[385px] lg:translate-y-[46%]"
           />
         </div>
       </div>

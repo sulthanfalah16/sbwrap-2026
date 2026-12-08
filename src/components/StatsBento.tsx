@@ -368,8 +368,8 @@ export default function StatsBento({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-5 rounded-[28px] bg-[#000000] p-6 text-white lg:col-span-5">
-                <div className="relative flex h-32 w-32 shrink-0 items-center justify-center">
+              <div className="flex flex-col items-center gap-5 rounded-[28px] bg-[#000000] p-6 text-center text-white sm:flex-row sm:items-center sm:justify-between sm:text-left lg:col-span-5 lg:gap-4 xl:gap-5">
+                <div className="relative flex h-32 w-32 shrink-0 items-center justify-center lg:h-28 lg:w-28 xl:h-32 xl:w-32">
                   <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120">
                     <circle
                       cx="60"
@@ -393,7 +393,7 @@ export default function StatsBento({
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="font-primary text-2xl text-white tabular-nums">
+                    <span className="font-primary text-2xl text-white tabular-nums lg:text-xl xl:text-2xl">
                       {activeYear.returningPct.toFixed(1).replace(".", ",")}%
                     </span>
                     <span className="font-secondary italic text-xs text-white/75">
@@ -402,18 +402,18 @@ export default function StatsBento({
                   </div>
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <span className="font-secondary inline-block rounded-full bg-white/15 px-3 py-0.5 italic text-sm text-[#f6f2e9]">
+                <div className="w-full min-w-0 flex-1">
+                  <span className="font-secondary inline-block whitespace-nowrap rounded-full bg-white/15 px-3 py-0.5 italic text-sm text-[#f6f2e9]">
                     {activeYear.year} · {activeYear.eventsTotal} Acara
                   </span>
-                  <h3 className="font-primary mt-2 text-2xl leading-tight text-white">
+                  <h3 className="font-primary mt-2 text-2xl leading-tight text-white lg:text-xl xl:text-2xl">
                     {ERA_BADGES[activeYear.year]?.title}
                   </h3>
                   <p className="mt-1 text-xs text-white/80">
                     {ERA_BADGES[activeYear.year]?.highlight}
                   </p>
 
-                  <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/15 pt-3 text-xs">
+                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/15 pt-3 text-xs">
                     <div>
                       <span className="text-white/65">Unik</span>
                       <p className="font-primary text-white tabular-nums">
@@ -513,7 +513,7 @@ export default function StatsBento({
                     Pintu Masuk Peserta Baru 2026
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                    <div className="flex flex-col justify-center rounded-full bg-[#f6f2e9] px-6 py-4 text-[#000000]">
+                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #1 Instagram
                       </span>
@@ -525,7 +525,7 @@ export default function StatsBento({
                       </span>
                     </div>
 
-                    <div className="flex flex-col justify-center rounded-full bg-[#f6f2e9] px-6 py-4 text-[#000000]">
+                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #2 Teman &amp; Kenalan
                       </span>
@@ -537,7 +537,7 @@ export default function StatsBento({
                       </span>
                     </div>
 
-                    <div className="flex flex-col justify-center rounded-full bg-[#f6f2e9] px-6 py-4 text-[#000000]">
+                    <div className="flex flex-col justify-center rounded-[24px] bg-[#f6f2e9] px-5 py-4 text-[#000000] sm:rounded-[28px] sm:px-6 sm:py-5">
                       <span className="font-primary text-xs text-[#3d0c0f]">
                         #3 Threads &amp; Sosmed
                       </span>
