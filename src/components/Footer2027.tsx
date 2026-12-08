@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Layers, MessageCircle } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
 function InstagramGlyph({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -22,99 +22,84 @@ function InstagramGlyph({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 export default function Footer2027({
-  isStaged = false,
-  onUnlockAll,
   onBackTop,
 }: {
-  isStaged?: boolean;
-  onUnlockAll?: () => void;
   onBackTop?: () => void;
 }) {
   return (
     <footer
       id="menuju-2027"
-      className="scroll-mt-16 bg-[#08111D] pb-14 pt-8 text-white sm:pb-20 sm:pt-12"
+      className="relative overflow-hidden bg-[#080a11] px-4 py-12 sm:px-8 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-amber-300/25 p-6 shadow-2xl sm:min-h-[440px] sm:p-12">
-          <img
-            src="/art/dawn-2027.jpg"
-            alt="Lukisan fajar 2027 dengan dua cangkir kopi hangat di balkon klasik"
-            loading="eager"
-            decoding="async"
-            className="pointer-events-none absolute inset-0 block h-full w-full object-cover"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08111D] via-[#08111D]/65 to-[#08111D]/30" />
+      {/* Full-Bleed Rotating Galaxy Video Backdrop */}
+      <video
+        src="/new-assets/chapter-5/galaxy.mp4"
+        poster="/new-assets/chapter-5/galaxy-poster.jpg"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-black/20" />
 
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="rounded-full border border-amber-300/35 bg-black/50 px-3.5 py-1 font-serif italic text-sm text-amber-200 backdrop-blur-md">
-              Chapter VI · Dawn of MMXXVII
-            </span>
-            <button
-              type="button"
-              onClick={onBackTop}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-black/70"
-            >
-              <ArrowUp className="h-3.5 w-3.5" />
-              <span>Prolog</span>
-            </button>
-          </div>
-
-          <div className="relative z-10 mt-auto max-w-2xl pt-16">
-            <h2 className="font-serif text-4xl leading-[1.02] tracking-tight text-white sm:text-6xl">
-              Kursi Januari 2027 Menunggumu.
+      {/* Centered Rounded Cream Card + Overlapping Winged Renaissance Angel */}
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[36px] border-[2.5px] border-white bg-[#f6f2e9] p-7 text-[#3d0c0f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] sm:min-h-[470px] sm:rounded-[52px] sm:p-14 md:min-h-[520px] md:p-16">
+          <div className="relative z-20 max-w-2xl pb-44 sm:pb-12">
+            <p className="font-secondary text-sm font-bold tracking-tight text-[#3d0c0f]/80 sm:text-base">
+              CHAPTER V · [MENUJU 2027]
+            </p>
+            <h2 className="font-primary mt-2 text-4xl leading-[0.98] text-[#3d0c0f] sm:text-6xl md:text-[4.85rem]">
+              Kursi Januari 2027
+              <br />
+              Menunggumu.
             </h2>
-            <p className="mt-3 text-sm text-slate-200 sm:text-base">
-              Baru sekali mampir atau sudah 30x hadir, sampai jumpa di meja
-              berikutnya. Tag{" "}
-              <strong className="text-amber-300">#SBWrap2026</strong> &amp;{" "}
-              <strong className="text-white">@soekabahasa</strong>!
+
+            <p className="font-secondary mt-4 max-w-lg text-base leading-relaxed text-[#3d0c0f]/90 sm:text-xl">
+              Baru sekali mampir atau sudah puluhan kali hadir, sampai jumpa di
+              meja diskusi berikutnya. Bagikan kartumu dan tag{" "}
+              <strong className="font-primary text-[#3d0c0f]">
+                #SBWrap2026
+              </strong>{" "}
+              serta{" "}
+              <strong className="font-primary text-[#3d0c0f]">
+                @soekabahasa
+              </strong>
+              .
             </p>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
-              {isStaged && onUnlockAll && (
-                <button
-                  type="button"
-                  onClick={onUnlockAll}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-5 py-3.5 text-xs font-bold text-slate-950 transition hover:bg-amber-200 sm:w-auto sm:py-3 sm:text-sm"
-                >
-                  <Layers className="h-4 w-4" />
-                  <span>Buka Semua Bab Sekaligus</span>
-                </button>
-              )}
-              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
-                <a
-                  href="https://instagram.com/soekabahasa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-xs font-bold transition sm:px-5 sm:text-sm ${
-                    isStaged
-                      ? "border border-white/25 bg-[#08111D]/80 text-white backdrop-blur-md hover:bg-[#08111D]"
-                      : "bg-amber-300 text-slate-950 hover:bg-amber-200"
-                  }`}
-                >
-                  <InstagramGlyph className="h-4 w-4 shrink-0" />
-                  <span>@soekabahasa</span>
-                </a>
-                <a
-                  href="https://instagram.com/soekabahasa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-[#08111D]/80 px-4 py-3 text-xs font-bold text-white backdrop-blur-md transition hover:bg-[#08111D] sm:px-5 sm:text-sm"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
+              <a
+                href="https://instagram.com/soekabahasa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-black inline-flex items-center gap-2 px-6 py-3 text-xs sm:gap-2.5 sm:px-9 sm:py-4 sm:text-base"
+              >
+                <InstagramGlyph className="h-4 w-4 shrink-0" />
+                <span>@soekabahasa</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={onBackTop}
+                className="font-primary inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#000000] bg-transparent px-4 py-3 text-xs text-[#000000] transition hover:bg-black/5 sm:px-5 sm:py-4 sm:text-sm"
+              >
+                <ArrowUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span>Kembali ke Atas</span>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <span className="font-serif italic text-sm text-slate-300">
-            Soekabahasa Editions · Wrap &apos;26 · The Polyglot Renaissance
-          </span>
-          <span>477 Jiwa · 1.115 Pendaftaran · 39 Pertemuan</span>
+          {/* Winged Renaissance Angel Sculpture at Bottom-Right */}
+          <img
+            src="/new-assets/chapter-5/angel.webp"
+            alt="Patung malaikat Renaissance Soekabahasa"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute -bottom-3 -right-4 z-10 h-auto w-[190px] select-none sm:-bottom-5 sm:-right-2 sm:w-[330px] md:w-[400px]"
+          />
         </div>
       </div>
     </footer>

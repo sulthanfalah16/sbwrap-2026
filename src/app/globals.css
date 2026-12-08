@@ -1,32 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --bg-dark: #08111d;
-  --bg-dark-elevated: #101e30;
-  --bg-light: #f9f7f2;
-  --bg-subtle: #efeae0;
-  --text-dark: #0f172a;
-  --text-light: #f8fafc;
-  --accent-sky: #0284c7;
-  --accent-gold: #d99b26;
-  --accent-coral: #e11d74;
-  --accent-emerald: #10b981;
+  --bg-cream: #f6f2e9;
+  --text-maroon: #3d0c0f;
+  --text-white: #ffffff;
+  --surface-black: #000000;
 }
 
 @theme inline {
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-termes), "Times New Roman", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: #f6f2e9;
 }
 
 body {
-  background-color: var(--bg-light);
-  color: var(--text-dark);
+  background-color: var(--bg-cream);
+  color: var(--text-maroon);
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+/* Primary display font: Inter Bold with -50 tracking (-0.05em) */
+.font-primary {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+/* Secondary editorial serif: TeX Gyre Termes */
+.font-secondary {
+  font-family: var(--font-serif);
+}
+
+.btn-black {
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-black:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.42);
+}
+
+.btn-black:active {
+  transform: translateY(0) scale(0.99);
 }
 
 .tabular-nums {
@@ -39,19 +66,4 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Warm museum parchment subtle surface */
-.renaissance-paper {
-  background-color: #f9f7f2;
-  background-image: radial-gradient(
-      circle at 15% 10%,
-      rgba(217, 155, 38, 0.06),
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 85% 80%,
-      rgba(2, 132, 199, 0.05),
-      transparent 45%
-    );
 }
