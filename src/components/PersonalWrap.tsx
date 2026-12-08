@@ -513,11 +513,11 @@ export default function PersonalWrap({
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Upper Venus Window + Top-Left Chapter Badge (Fixed from [HALL OF FAME] to [CEK WRAP KAMU]) */}
+        {/* Upper Venus Window + Top-Left Chapter Badge */}
         <div className="relative z-10 h-28 w-full bg-gradient-to-b from-black/35 to-transparent sm:h-40 md:h-48">
           <div className="mx-auto max-w-7xl px-5 pt-5 sm:px-10 sm:pt-9">
             <p className="font-secondary text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] sm:text-3xl md:text-[34px]">
-              CHAPTER IV
+              CHAPTER V
             </p>
             <p className="font-primary mt-0.5 text-xs text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-base">
               [CEK WRAP KAMU]

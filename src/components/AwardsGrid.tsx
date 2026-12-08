@@ -26,10 +26,10 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
 
-          {/* Top-Left Chapter Badge (Renumbered cleanly to CHAPTER III) */}
+          {/* Top-Left Chapter Badge */}
           <div className="relative z-20 mx-auto max-w-7xl px-5 pt-5 sm:px-10 sm:pt-9">
             <p className="font-secondary text-xl font-bold tracking-tight text-[#3d0c0f] sm:text-3xl md:text-[34px]">
-              CHAPTER III
+              CHAPTER IV
             </p>
             <p className="font-primary mt-0.5 text-xs text-[#3d0c0f] sm:text-base">
               [HALL OF FAME]

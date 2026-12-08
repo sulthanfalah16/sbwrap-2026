@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Layers } from "lucide-react";
 
 function InstagramGlyph({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -22,14 +22,20 @@ function InstagramGlyph({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 export default function Footer2027({
+  isStaged = false,
+  onUnlockAll,
   onBackTop,
 }: {
+  isStaged?: boolean;
+  onUnlockAll?: () => void;
   onBackTop?: () => void;
 }) {
   return (
     <footer
       id="menuju-2027"
-      className="relative overflow-hidden bg-[#080a11] px-4 py-12 sm:px-8 sm:py-20"
+      className={`relative scroll-mt-16 overflow-hidden bg-[#080a11] px-4 py-12 sm:px-8 sm:py-20 ${
+        isStaged ? "flex min-h-[calc(100dvh-68px)] flex-col justify-center" : ""
+      }`}
     >
       {/* Full-Bleed Rotating Galaxy Video Backdrop */}
       <video
@@ -49,7 +55,7 @@ export default function Footer2027({
         <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[36px] border-[2.5px] border-white bg-[#f6f2e9] p-7 text-[#3d0c0f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] sm:min-h-[470px] sm:rounded-[52px] sm:p-14 md:min-h-[520px] md:p-16">
           <div className="relative z-20 max-w-2xl pb-44 sm:pb-12">
             <p className="font-secondary text-sm font-bold tracking-tight text-[#3d0c0f]/80 sm:text-base">
-              CHAPTER V · [MENUJU 2027]
+              CHAPTER VI · [MENUJU 2027]
             </p>
             <h2 className="font-primary mt-2 text-4xl leading-[0.98] text-[#3d0c0f] sm:text-6xl md:text-[4.85rem]">
               Kursi Januari 2027
@@ -71,11 +77,26 @@ export default function Footer2027({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
+              {isStaged && onUnlockAll && (
+                <button
+                  type="button"
+                  onClick={onUnlockAll}
+                  className="btn-black inline-flex items-center gap-2 px-6 py-3 text-xs sm:px-8 sm:py-4 sm:text-base"
+                >
+                  <Layers className="h-4 w-4 shrink-0" />
+                  <span>Buka Semua Bab Sekaligus</span>
+                </button>
+              )}
+
               <a
                 href="https://instagram.com/soekabahasa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-black inline-flex items-center gap-2 px-6 py-3 text-xs sm:gap-2.5 sm:px-9 sm:py-4 sm:text-base"
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs transition sm:gap-2.5 sm:px-8 sm:py-4 sm:text-base ${
+                  isStaged
+                    ? "font-primary border-[1.5px] border-[#000000] bg-transparent text-[#000000] hover:bg-black/5"
+                    : "btn-black"
+                }`}
               >
                 <InstagramGlyph className="h-4 w-4 shrink-0" />
                 <span>@soekabahasa</span>
@@ -87,7 +108,7 @@ export default function Footer2027({
                 className="font-primary inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#000000] bg-transparent px-4 py-3 text-xs text-[#000000] transition hover:bg-black/5 sm:px-5 sm:py-4 sm:text-sm"
               >
                 <ArrowUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                <span>Kembali ke Atas</span>
+                <span>Prolog</span>
               </button>
             </div>
           </div>
