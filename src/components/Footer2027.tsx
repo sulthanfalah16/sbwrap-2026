@@ -51,7 +51,7 @@ export default function Footer2027({
       <div className="pointer-events-none absolute inset-0 bg-black/20" />
 
       {/* Centered Rounded Cream Card + Overlapping Winged Renaissance Angel */}
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[36px] border-[2.5px] border-white bg-[#f6f2e9] p-7 text-[#3d0c0f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] sm:min-h-[470px] sm:rounded-[52px] sm:p-14 md:min-h-[520px] md:p-16">
           <div className="relative z-20 max-w-2xl pb-44 sm:pb-12">
             <p className="font-secondary text-sm font-bold tracking-tight text-[#3d0c0f]/80 sm:text-base">

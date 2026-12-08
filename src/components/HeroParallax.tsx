@@ -149,7 +149,11 @@ export default function HeroParallax({
     [0, 0.78, 0.98],
     [1, 1, 0.22]
   );
-  const stickyCueOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 1, 0]);
+  const stickyCueOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.28, 0.46],
+    [1, 1, 0]
+  );
 
   return (
     <>
