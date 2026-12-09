@@ -31,31 +31,33 @@ const REVEAL_ORDER = [
 
 const FINALE_IDS = new Set(["rookie-of-the-year", "mvp-2026", "soeka-legend"]);
 
-// Deterministic radial sparkle trajectories for gacha reveal burst
-const NORMAL_SPARKLES = Array.from({ length: 14 }, (_, i) => {
-  const angle = (i / 14) * Math.PI * 2;
-  const dist = 110 + (i % 3) * 42;
+// Deterministic 4-point star & dust trajectories for crisp gacha burst
+const NORMAL_SPARKLES = Array.from({ length: 16 }, (_, i) => {
+  const angle = (i / 16) * Math.PI * 2;
+  const dist = 105 + (i % 3) * 46;
   return {
     id: i,
     x: Math.round(Math.cos(angle) * dist),
     y: Math.round(Math.sin(angle) * dist * 0.78),
-    size: i % 2 === 0 ? 9 : 6,
-    delay: (i % 4) * 0.03,
-    rotate: i * 32,
+    size: i % 2 === 0 ? 15 : 8,
+    delay: (i % 4) * 0.04,
+    rotate: i * 30,
+    isStar: i % 2 === 0,
   };
 });
 
 const LEGEND_SPARKLES = Array.from({ length: 24 }, (_, i) => {
   const angle = (i / 24) * Math.PI * 2;
-  const dist = 120 + (i % 4) * 48;
+  const dist = 115 + (i % 4) * 48;
   return {
     id: i,
     x: Math.round(Math.cos(angle) * dist),
     y: Math.round(Math.sin(angle) * dist * 0.82),
-    size: i % 3 === 0 ? 12 : i % 2 === 0 ? 8 : 6,
-    delay: (i % 5) * 0.025,
+    size: i % 3 === 0 ? 18 : i % 2 === 0 ? 12 : 7,
+    delay: (i % 5) * 0.035,
     rotate: i * 24,
-    isStar: i % 3 === 0,
+    isStar: i % 3 !== 2,
+    isRuby: i % 6 === 0,
   };
 });
 
@@ -105,6 +107,85 @@ function RoyalCrownOrnament({ className = "" }: { className?: string }) {
   );
 }
 
+function FourPointStar({
+  className = "",
+  fill = "#FFF8D6",
+}: {
+  className?: string;
+  fill?: string;
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4L12 1Z"
+        fill={fill}
+      />
+    </svg>
+  );
+}
+
+function RenaissanceSunburstSvg({
+  isLegend = false,
+}: {
+  isLegend?: boolean;
+}) {
+  const rayCount = isLegend ? 24 : 16;
+  const rays = Array.from({ length: rayCount }, (_, i) => (i * 360) / rayCount);
+  const gradId = isLegend ? "sbLegendRayGrad" : "sbGoldRayGrad";
+
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      aria-hidden="true"
+      className="h-full w-full"
+    >
+      <defs>
+        <radialGradient id={gradId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FFF7D1" stopOpacity="0.85" />
+          <stop
+            offset="45%"
+            stopColor={isLegend ? "#F3C353" : "#E5B44A"}
+            stopOpacity="0.32"
+          />
+          <stop offset="100%" stopColor="#E5B44A" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {rays.map((deg, idx) => (
+        <polygon
+          key={deg}
+          points={
+            idx % 2 === 0
+              ? "200,200 194,14 206,14"
+              : "200,200 197,46 203,46"
+          }
+          fill={`url(#${gradId})`}
+          transform={`rotate(${deg} 200 200)`}
+        />
+      ))}
+
+      <circle
+        cx="200"
+        cy="200"
+        r="128"
+        stroke="#FAE39C"
+        strokeOpacity={isLegend ? "0.38" : "0.24"}
+        strokeWidth="1"
+        strokeDasharray="4 6"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="96"
+        stroke="#FFF3BA"
+        strokeOpacity={isLegend ? "0.45" : "0.28"}
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
 export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
   const orderedAwards = useMemo(() => {
     const byId = new Map(awards.map((a) => [a.id, a]));
@@ -116,15 +197,16 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
   }, [awards]);
 
   const totalCount = orderedAwards.length;
-  // Number of awards revealed so far (1..totalCount). Starts at 1 so Award I is ready on arrival.
-  const [revealedCount, setRevealedCount] = useState<number>(1);
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  // Starts at 0 so Award I is also sealed until the user clicks "Buka Award I"
+  const [revealedCount, setRevealedCount] = useState<number>(0);
+  const [activeIndex, setActiveIndex] = useState<number>(-1);
 
   // Gacha reveal state
   const [revealPhase, setRevealPhase] = useState<"idle" | "charging" | "burst">(
     "idle"
   );
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
+  const [chargeDurationMs, setChargeDurationMs] = useState<number>(1200);
   const [burstKey, setBurstKey] = useState<number>(0);
 
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -141,7 +223,8 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
     return () => clearTimers();
   }, []);
 
-  const currentAward = orderedAwards[activeIndex] ?? orderedAwards[0];
+  const hasOpenedAny = revealedCount > 0 && activeIndex >= 0;
+  const currentAward = hasOpenedAny ? orderedAwards[activeIndex] ?? null : null;
   const pendingAward =
     pendingIndex !== null ? orderedAwards[pendingIndex] : null;
   const allRevealed = revealedCount >= totalCount;
@@ -159,8 +242,10 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
     const target = orderedAwards[nextIdx];
     const targetIsLegend = target?.id === "soeka-legend";
     const targetIsFinale = FINALE_IDS.has(target?.id ?? "");
-    const chargeDuration = targetIsLegend ? 1250 : targetIsFinale ? 820 : 620;
+    const chargeMs = targetIsLegend ? 2100 : targetIsFinale ? 1550 : 1200;
+    const burstMs = targetIsLegend ? 1900 : 1350;
 
+    setChargeDurationMs(chargeMs);
     setPendingIndex(nextIdx);
     setRevealPhase("charging");
 
@@ -173,8 +258,8 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
 
       burstTimerRef.current = setTimeout(() => {
         setRevealPhase("idle");
-      }, targetIsLegend ? 1500 : 1050);
-    }, chargeDuration);
+      }, burstMs);
+    }, chargeMs);
   };
 
   const handleRevealNext = () => {
@@ -202,15 +287,15 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
     setRevealPhase("burst");
     burstTimerRef.current = setTimeout(() => {
       setRevealPhase("idle");
-    }, 1500);
+    }, 1800);
   };
 
   const handleReset = () => {
     clearTimers();
     setPendingIndex(null);
     setRevealPhase("idle");
-    setRevealedCount(1);
-    setActiveIndex(0);
+    setRevealedCount(0);
+    setActiveIndex(-1);
   };
 
   const handleSelectPlaque = (idx: number) => {
@@ -273,7 +358,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
           9 Kategori Apresiasi
         </h2>
         <p className="font-secondary mt-2 text-sm italic text-[#3d0c0f]/80 sm:mt-3 sm:text-lg">
-          Buka plakat emas satu per satu hingga puncak Soeka Legend.
+          Buka award satu per satu hingga puncak Soeka Legend.
         </p>
       </div>
 
@@ -291,18 +376,20 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
             </span>
             <div>
               <p className="font-primary text-xs text-[#3d0c0f] sm:text-sm">
-                Plakat Terbuka: {revealedCount} / {totalCount}
+                Award Terbuka: {revealedCount} / {totalCount}
               </p>
               <p className="font-secondary text-xs italic text-[#3d0c0f]/75">
                 {isCharging
                   ? isPendingLegend
                     ? "Menyingkap mahkota Grand Finale Soeka Legend..."
-                    : `Membuka segel Plakat ${ROMAN[pendingIndex ?? 0]}...`
-                  : allRevealed
-                    ? "Seluruh 9 plakat emas Hall of Fame 2026 telah terbuka"
-                    : revealedCount >= totalCount - 3
-                      ? "Memasuki 3 Besar Puncak Penganugerahan"
-                      : "Klik untuk membuka kategori berikutnya"}
+                    : `Membuka segel Award ${ROMAN[pendingIndex ?? 0]}...`
+                  : revealedCount === 0
+                    ? "Semua award masih tersegel, klik Buka Award I untuk memulai"
+                    : allRevealed
+                      ? "Seluruh 9 award Hall of Fame 2026 telah terbuka"
+                      : revealedCount >= totalCount - 3
+                        ? "Memasuki 3 Besar Puncak Penganugerahan"
+                        : "Klik untuk membuka award berikutnya"}
               </p>
             </div>
           </div>
@@ -339,19 +426,19 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                 isCharging
                   ? isPendingLegend
                     ? {
-                        scale: [1, 1.022, 0.992, 1.03, 1],
-                        rotate: [0, -0.7, 0.7, -0.9, 0.9, 0],
+                        scale: [1, 1.016, 0.996, 1.022, 1],
+                        rotate: [0, -0.45, 0.45, -0.55, 0.55, 0],
                       }
                     : {
-                        scale: [1, 1.015, 0.995, 1.018, 1],
-                        rotate: [0, -0.4, 0.4, 0],
+                        scale: [1, 1.01, 0.997, 1.012, 1],
+                        rotate: [0, -0.25, 0.25, 0],
                       }
                   : isBursting && isGrandLegend
-                    ? { scale: [1.03, 0.995, 1] }
+                    ? { scale: [1.025, 0.996, 1] }
                     : { scale: 1, rotate: 0 }
               }
               transition={{
-                duration: isCharging ? (isPendingLegend ? 0.5 : 0.4) : 0.45,
+                duration: isCharging ? (isPendingLegend ? 0.75 : 0.65) : 0.55,
                 repeat: isCharging ? Infinity : 0,
                 ease: "easeInOut",
               }}
@@ -373,17 +460,11 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                 <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/35 blur-2xl" />
                 <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#7c4d08]/20 blur-2xl" />
 
-                {/* Corner Renaissance Filigree Brackets */}
-                <span className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-[#6b4209]/60" />
-                <span className="pointer-events-none absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-[#6b4209]/60" />
-                <span className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#6b4209]/60" />
-                <span className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[#6b4209]/60" />
-
                 {/* Continuous Royal Inner Halo for Soeka Legend */}
                 {isGrandLegend && !isCharging && (
                   <motion.div
                     aria-hidden="true"
-                    animate={{ opacity: [0.35, 0.7, 0.35] }}
+                    animate={{ opacity: [0.35, 0.72, 0.35] }}
                     transition={{
                       duration: 3.2,
                       repeat: Infinity,
@@ -393,7 +474,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                   />
                 )}
 
-                {/* GACHA BURST EFFECTS: Flash + Metallic Shimmer Sweep + Sparkle Particles */}
+                {/* GACHA BURST EFFECTS: Soft Flash + Metallic Shimmer Sweep + Crisp 4-Point Star Particles */}
                 <AnimatePresence>
                   {isBursting && (
                     <motion.div
@@ -403,50 +484,65 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                       exit={{ opacity: 0 }}
                       className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
                     >
-                      {/* Initial White-Gold Flash */}
+                      {/* Initial White-Gold Radial Flash */}
                       <motion.div
-                        initial={{ opacity: isGrandLegend ? 0.95 : 0.72 }}
+                        initial={{ opacity: isGrandLegend ? 0.92 : 0.68 }}
                         animate={{ opacity: 0 }}
-                        transition={{ duration: isGrandLegend ? 0.75 : 0.48 }}
+                        transition={{ duration: isGrandLegend ? 0.95 : 0.65 }}
                         className={`absolute inset-0 ${
                           isGrandLegend
-                            ? "bg-[radial-gradient(circle_at_center,#ffffff_0%,#fff0a6_45%,rgba(125,17,25,0.28)_100%)]"
-                            : "bg-[radial-gradient(circle_at_center,#ffffff_0%,#fae39c_55%,transparent_100%)]"
+                            ? "bg-[radial-gradient(circle_at_center,#ffffff_0%,#fff0a6_45%,rgba(125,17,25,0.22)_100%)]"
+                            : "bg-[radial-gradient(circle_at_center,#ffffff_0%,#fae39c_52%,transparent_100%)]"
+                        }`}
+                      />
+
+                      {/* Expanding Golden Shockwave Ring */}
+                      <motion.div
+                        initial={{ scale: 0.3, opacity: 0.85 }}
+                        animate={{ scale: 2.4, opacity: 0 }}
+                        transition={{
+                          duration: isGrandLegend ? 1.1 : 0.8,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className={`absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 ${
+                          isGrandLegend
+                            ? "border-[#fff6c9]"
+                            : "border-[#fae39c]/90"
                         }`}
                       />
 
                       {/* Diagonal Metallic Gold Plate Shimmer Sweep */}
                       <motion.div
-                        initial={{ x: "-130%" }}
-                        animate={{ x: "230%" }}
+                        initial={{ x: "-135%" }}
+                        animate={{ x: "235%" }}
                         transition={{
-                          duration: isGrandLegend ? 0.9 : 0.65,
+                          duration: isGrandLegend ? 1.15 : 0.9,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="absolute inset-y-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                        className="absolute inset-y-0 w-1/2 -skew-x-24 bg-gradient-to-r from-transparent via-white/70 to-transparent"
                       />
 
                       {/* Second Royal Shimmer Sweep exclusively for Soeka Legend */}
                       {isGrandLegend && (
                         <motion.div
-                          initial={{ x: "-130%" }}
-                          animate={{ x: "230%" }}
+                          initial={{ x: "-135%" }}
+                          animate={{ x: "235%" }}
                           transition={{
-                            duration: 0.95,
-                            delay: 0.28,
+                            duration: 1.2,
+                            delay: 0.36,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="absolute inset-y-0 w-1/3 -skew-x-24 bg-gradient-to-r from-transparent via-[#fff8cc]/80 to-transparent"
+                          className="absolute inset-y-0 w-1/3 -skew-x-24 bg-gradient-to-r from-transparent via-[#fff8cc]/75 to-transparent"
                         />
                       )}
 
-                      {/* Radial Golden Sparkle Particles */}
+                      {/* Crisp 4-Point Golden Star & Dust Burst */}
                       <div className="absolute top-1/2 left-1/2">
                         {(isGrandLegend
                           ? LEGEND_SPARKLES
                           : NORMAL_SPARKLES
                         ).map((p) => (
-                          <motion.span
+                          <motion.div
                             key={p.id}
                             initial={{
                               x: 0,
@@ -458,29 +554,43 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                             animate={{
                               x: p.x,
                               y: p.y,
-                              scale: [0, 1.35, 0.2],
+                              scale: [0, 1.15, 0.25],
                               opacity: [1, 1, 0],
                               rotate: p.rotate,
                             }}
                             transition={{
-                              duration: isGrandLegend ? 1.15 : 0.78,
+                              duration: isGrandLegend ? 1.45 : 1.05,
                               delay: p.delay,
                               ease: [0.16, 1, 0.3, 1],
                             }}
-                            style={{ width: p.size, height: p.size }}
-                            className={`absolute block ${
-                              isGrandLegend && "isStar" in p && p.isStar
-                                ? "rounded-xs bg-[#7d1119] ring-1 ring-[#fff7d1]"
-                                : "rounded-full bg-[#fff8d6] shadow-[0_0_10px_rgba(255,244,180,0.95)]"
-                            }`}
-                          />
+                            style={{
+                              width: p.size,
+                              height: p.size,
+                              marginLeft: -p.size / 2,
+                              marginTop: -p.size / 2,
+                            }}
+                            className="absolute"
+                          >
+                            {p.isStar ? (
+                              <FourPointStar
+                                className="h-full w-full drop-shadow-[0_0_6px_rgba(255,244,180,0.95)]"
+                                fill={
+                                  "isRuby" in p && p.isRuby
+                                    ? "#9E1924"
+                                    : "#FFF9DC"
+                                }
+                              />
+                            ) : (
+                              <span className="block h-full w-full rounded-full bg-[#fff8d6] shadow-[0_0_8px_rgba(255,244,180,0.9)]" />
+                            )}
+                          </motion.div>
                         ))}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* GACHA CHARGING OVERLAY: Sealed Renaissance Crest + Spinning Gold Rays */}
+                {/* GACHA CHARGING OVERLAY: Refined Renaissance Astrolabe + Soft Tapered Rays + Circular Charge Gauge */}
                 <AnimatePresence>
                   {isCharging && (
                     <motion.div
@@ -488,237 +598,299 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.2 }}
+                      transition={{ duration: 0.26 }}
                       className={`absolute inset-0 z-40 flex flex-col items-center justify-center overflow-hidden rounded-[26px] px-6 text-center sm:rounded-[30px] ${
                         isPendingLegend
-                          ? "bg-[radial-gradient(circle_at_center,#4a0e14_0%,#1c0905_65%,#0d0402_100%)] text-[#fae39c]"
-                          : "bg-[radial-gradient(circle_at_center,#3a2208_0%,#1b0e04_68%,#0f0702_100%)] text-[#fae39c]"
+                          ? "bg-[radial-gradient(circle_at_center,#4f0f17_0%,#1c0806_62%,#0c0302_100%)] text-[#fae39c]"
+                          : "bg-[radial-gradient(circle_at_center,#3c240a_0%,#1a0e05_64%,#0e0702_100%)] text-[#fae39c]"
                       }`}
                     >
-                      {/* Rotating Golden Light Rays */}
+                      {/* Clean Soft Tapered Renaissance Sunburst SVG */}
                       <motion.div
                         animate={{ rotate: 360 }}
                         transition={{
-                          duration: isPendingLegend ? 4.5 : 6,
+                          duration: isPendingLegend ? 9 : 12,
                           repeat: Infinity,
                           ease: "linear",
                         }}
-                        className="pointer-events-none absolute h-[460px] w-[460px] opacity-35"
-                        style={{
-                          background: isPendingLegend
-                            ? "repeating-conic-gradient(from 0deg, rgba(255,240,168,0.65) 0deg 10deg, transparent 10deg 24deg)"
-                            : "repeating-conic-gradient(from 0deg, rgba(250,227,156,0.5) 0deg 12deg, transparent 12deg 30deg)",
-                        }}
-                      />
-
-                      {/* Pulsing Outer Aura Ring */}
-                      <motion.div
-                        animate={{
-                          scale: [0.88, 1.18, 0.94, 1.24],
-                          opacity: [0.35, 0.85, 0.45, 0.95],
-                        }}
-                        transition={{
-                          duration: isPendingLegend ? 0.65 : 0.55,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className={`pointer-events-none absolute h-44 w-44 rounded-full border-2 ${
-                          isPendingLegend
-                            ? "border-[#fff2b2] shadow-[0_0_55px_rgba(255,220,100,0.7)]"
-                            : "border-[#e5b548]/80 shadow-[0_0_40px_rgba(229,181,72,0.55)]"
-                        }`}
-                      />
-
-                      {/* Center Medallion / Royal Crown Seal */}
-                      <motion.div
-                        initial={{ scale: 0.72, rotate: -8 }}
-                        animate={{
-                          scale: isPendingLegend
-                            ? [0.92, 1.12, 0.98, 1.16]
-                            : [0.95, 1.08, 0.96],
-                          rotate: isPendingLegend ? [-4, 4, -3, 3, 0] : [0, 0],
-                        }}
-                        transition={{
-                          duration: isPendingLegend ? 0.55 : 0.45,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#fff3ba] bg-gradient-to-br from-[#fff1b5] via-[#dfa93b] to-[#8f560b] shadow-[0_0_45px_rgba(250,227,156,0.8)]"
+                        className="pointer-events-none absolute h-[430px] w-[430px]"
                       >
-                        {isPendingLegend ? (
-                          <RoyalCrownOrnament className="w-16 drop-shadow-sm" />
-                        ) : isPendingFinale ? (
-                          <Crown className="h-11 w-11 text-[#241005]" />
-                        ) : (
-                          <Sparkles className="h-10 w-10 text-[#241005]" />
-                        )}
+                        <RenaissanceSunburstSvg isLegend={isPendingLegend} />
                       </motion.div>
+
+                      {/* Counter-rotating Delicate Outer Ring for Soeka Legend */}
+                      {isPendingLegend && (
+                        <motion.div
+                          animate={{ rotate: -360 }}
+                          transition={{
+                            duration: 16,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
+                          className="pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-[#fff3ba]/35"
+                        />
+                      )}
+
+                      {/* Center Medallion with Smooth Circular Charge Progress Ring */}
+                      <div className="relative z-10 flex h-32 w-32 items-center justify-center">
+                        <svg
+                          viewBox="0 0 120 120"
+                          className="absolute inset-0 h-full w-full -rotate-90"
+                        >
+                          <circle
+                            cx="60"
+                            cy="60"
+                            r="54"
+                            fill="none"
+                            stroke="rgba(250,227,156,0.22)"
+                            strokeWidth="2.5"
+                          />
+                          <motion.circle
+                            key={`ring-${pendingIndex}-${chargeDurationMs}`}
+                            cx="60"
+                            cy="60"
+                            r="54"
+                            fill="none"
+                            stroke={isPendingLegend ? "#FFF7D1" : "#F3C353"}
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeDasharray={339.29}
+                            initial={{ strokeDashoffset: 339.29 }}
+                            animate={{ strokeDashoffset: 0 }}
+                            transition={{
+                              duration: chargeDurationMs / 1000,
+                              ease: [0.4, 0, 0.2, 1],
+                            }}
+                          />
+                        </svg>
+
+                        <motion.div
+                          initial={{ scale: 0.82 }}
+                          animate={{
+                            scale: isPendingLegend
+                              ? [0.94, 1.06, 0.96, 1.09]
+                              : [0.95, 1.04, 0.97],
+                          }}
+                          transition={{
+                            duration: isPendingLegend ? 0.75 : 0.65,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#fff3ba] bg-gradient-to-br from-[#fff2b8] via-[#dfa93b] to-[#8f560b] shadow-[0_0_40px_rgba(250,227,156,0.65)]"
+                        >
+                          {isPendingLegend ? (
+                            <RoyalCrownOrnament className="w-15 drop-shadow-sm" />
+                          ) : isPendingFinale ? (
+                            <Crown className="h-10 w-10 text-[#241005]" />
+                          ) : (
+                            <Sparkles className="h-9 w-9 text-[#241005]" />
+                          )}
+                        </motion.div>
+                      </div>
 
                       <p className="font-secondary relative z-10 mt-6 text-xs tracking-[0.22em] text-[#fae39c]/85 uppercase sm:text-sm">
                         {isPendingLegend
                           ? "Grand Finale · Mahkota Tertinggi"
                           : isPendingFinale
                             ? "3 Besar Puncak Apresiasi"
-                            : "Membuka Segel Plakat Emas"}
+                            : "Membuka Segel Award Emas"}
                       </p>
                       <p className="font-primary relative z-10 mt-1.5 text-2xl text-white sm:text-3xl">
-                        Plakat {ROMAN[pendingIndex ?? 0] ?? (pendingIndex ?? 0) + 1} / IX
+                        Award {ROMAN[pendingIndex ?? 0] ?? (pendingIndex ?? 0) + 1} / IX
                       </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* REVEALED GOLD PLATE CONTENT */}
+                {/* INITIAL SEALED STATE (Before Award I is opened) OR REVEALED GOLD PLATE CONTENT */}
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentAward.id}
-                    initial={{
-                      opacity: 0,
-                      scale: isGrandLegend ? 0.88 : 0.94,
-                      y: isGrandLegend ? 16 : 8,
-                    }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97, y: -6 }}
-                    transition={{
-                      duration: isGrandLegend ? 0.48 : 0.34,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="relative z-10 flex min-h-0 flex-1 flex-col justify-between"
-                  >
-                    {/* Header: Roman Order + Crown Emblem (Soeka Legend) + Finale Badge */}
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`font-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-bold italic sm:text-sm ${
-                            isGrandLegend
-                              ? "border-[#7d1119]/45 bg-[#7d1119] text-[#fff3ba] shadow-xs"
-                              : "border-[#5e3807]/30 bg-[#2b1407]/10 text-[#3d1b06]"
-                          }`}
-                        >
-                          {isGrandLegend ? (
-                            <Crown className="h-3.5 w-3.5 text-[#fae39c]" />
-                          ) : (
-                            <Sparkles className="h-3.5 w-3.5 text-[#5a2b04]" />
-                          )}
-                          <span>
-                            Plakat {ROMAN[activeIndex] ?? activeIndex + 1} / IX
-                          </span>
-                        </span>
+                  {!currentAward ? (
+                    <motion.div
+                      key="sealed-vault"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.3 }}
+                      className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center text-center"
+                    >
+                      <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#6b3f07]/40 bg-gradient-to-br from-[#2c1507] via-[#1c0c04] to-[#120702] shadow-[0_14px_34px_-10px_rgba(44,21,7,0.65)] sm:h-32 sm:w-32">
+                        <div className="pointer-events-none absolute inset-1.5 rounded-full border border-[#fae39c]/45" />
+                        <Award className="h-12 w-12 text-[#fae39c] sm:h-14 sm:w-14" />
+                      </div>
 
-                        {isFinale && (
+                      <span className="font-secondary mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#5e3807]/30 bg-[#2b1407]/10 px-3.5 py-0.5 text-xs font-bold italic text-[#3d1b06] sm:text-sm">
+                        <Sparkles className="h-3.5 w-3.5 text-[#5a2b04]" />
+                        <span>Hall of Fame · 9 Kategori</span>
+                      </span>
+
+                      <h3 className="font-primary mt-3 text-3xl leading-[1.02] text-[#1e0b03] sm:text-4xl">
+                        Awarding 2026
+                      </h3>
+                      <p className="mt-2 max-w-md text-xs leading-relaxed text-[#3a1a07]/85 sm:text-sm">
+                        Sembilan plakat emas apresiasi siap disingkap satu per
+                        satu, dari kategori pertama hingga mahkota puncak{" "}
+                        <strong className="font-primary text-[#1e0b03]">
+                          Soeka Legend
+                        </strong>
+                        .
+                      </p>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key={currentAward.id}
+                      initial={{
+                        opacity: 0,
+                        scale: isGrandLegend ? 0.9 : 0.95,
+                        y: isGrandLegend ? 14 : 8,
+                      }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{
+                        opacity: 0,
+                        scale: 0.97,
+                        y: -6,
+                        transition: { duration: 0.18 },
+                      }}
+                      transition={{
+                        duration: isGrandLegend ? 0.55 : 0.4,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="relative z-10 flex min-h-0 flex-1 flex-col justify-between"
+                    >
+                      {/* Header: Roman Order + Crown Emblem (Soeka Legend) + Finale Badge */}
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`font-primary rounded-full px-3 py-1 text-[10px] tracking-wide uppercase sm:text-[11px] ${
+                            className={`font-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-bold italic sm:text-sm ${
                               isGrandLegend
-                                ? "bg-[#241005] text-[#fff2b2] ring-1 ring-[#fff2b2]/60"
-                                : "bg-[#241005] text-[#fae39c]"
+                                ? "border-[#7d1119]/45 bg-[#7d1119] text-[#fff3ba] shadow-xs"
+                                : "border-[#5e3807]/30 bg-[#2b1407]/10 text-[#3d1b06]"
                             }`}
                           >
-                            {isGrandLegend
-                              ? "Grand Finale"
-                              : "3 Besar Puncak"}
+                            {isGrandLegend ? (
+                              <Crown className="h-3.5 w-3.5 text-[#fae39c]" />
+                            ) : (
+                              <Sparkles className="h-3.5 w-3.5 text-[#5a2b04]" />
+                            )}
+                            <span>
+                              Award {ROMAN[activeIndex] ?? activeIndex + 1} / IX
+                            </span>
                           </span>
+
+                          {isFinale && (
+                            <span
+                              className={`font-primary rounded-full px-3 py-1 text-[10px] tracking-wide uppercase sm:text-[11px] ${
+                                isGrandLegend
+                                  ? "bg-[#241005] text-[#fff2b2] ring-1 ring-[#fff2b2]/60"
+                                  : "bg-[#241005] text-[#fae39c]"
+                              }`}
+                            >
+                              {isGrandLegend
+                                ? "Grand Finale"
+                                : "3 Besar Puncak"}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Royal Crown Crest + Title Layout */}
+                        {isGrandLegend ? (
+                          <div className="mt-2.5 flex items-center gap-3.5 sm:mt-3 sm:gap-4">
+                            <motion.div
+                              initial={{ scale: 0.5, rotate: -12, opacity: 0 }}
+                              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 220,
+                                damping: 16,
+                                delay: 0.12,
+                              }}
+                              className="flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#6b3406]/45 bg-gradient-to-b from-[#3b0c10] to-[#1c0805] p-2 shadow-md sm:h-16 sm:w-20"
+                            >
+                              <RoyalCrownOrnament className="w-full" />
+                            </motion.div>
+                            <div className="min-w-0">
+                              <h3 className="font-primary text-3xl leading-[0.98] text-[#1e0b03] sm:text-4xl">
+                                {currentAward.title}
+                              </h3>
+                              <p className="mt-1 text-xs leading-snug text-[#3a1a07]/90 sm:text-sm">
+                                {cleanText(currentAward.criteria)}
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            <h3 className="font-primary mt-3 text-3xl leading-[1.02] text-[#1e0b03] sm:text-4xl">
+                              {currentAward.title}
+                            </h3>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#3a1a07]/85 sm:text-sm">
+                              {cleanText(currentAward.criteria)}
+                            </p>
+                          </>
                         )}
                       </div>
 
-                      {/* Royal Crown Crest + Title Layout */}
-                      {isGrandLegend ? (
-                        <div className="mt-2.5 flex items-center gap-3.5 sm:mt-3 sm:gap-4">
+                      {/* Engraved Dark-Obsidian & Gold Winner Nameplates */}
+                      <div className="my-auto grid grid-cols-1 gap-2 py-3 sm:grid-cols-2 sm:gap-2.5">
+                        {currentAward.winners.map((winner, wIdx) => (
                           <motion.div
-                            initial={{ scale: 0.5, rotate: -14, opacity: 0 }}
-                            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                            key={`${currentAward.id}-${winner.name}`}
+                            initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
                             transition={{
                               type: "spring",
                               stiffness: 260,
-                              damping: 16,
-                              delay: 0.08,
+                              damping: 22,
+                              delay: 0.12 + wIdx * 0.09,
                             }}
-                            className="flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#6b3406]/45 bg-gradient-to-b from-[#3b0c10] to-[#1c0805] p-2 shadow-md sm:h-16 sm:w-20"
+                            className={`rounded-2xl border px-4 py-2.5 text-white shadow-md ${
+                              isGrandLegend
+                                ? "border-[#fff2b2]/80 bg-gradient-to-r from-[#210a08] via-[#2c0e0c] to-[#1c0a04] sm:col-span-2 sm:py-4"
+                                : `border-[#f5da88]/55 bg-[#1b0e05] ${
+                                    currentAward.winners.length === 1
+                                      ? "sm:col-span-2 sm:py-4"
+                                      : ""
+                                  }`
+                            }`}
                           >
-                            <RoyalCrownOrnament className="w-full" />
+                            <div className="flex items-center justify-between gap-2">
+                              <p
+                                className={`font-primary leading-tight ${
+                                  isGrandLegend
+                                    ? "text-xl text-[#fff3ba] sm:text-2xl"
+                                    : "text-base text-[#fae39c] sm:text-lg"
+                                }`}
+                              >
+                                {winner.name}
+                              </p>
+                              {isGrandLegend && (
+                                <Crown className="h-5 w-5 shrink-0 text-[#f8d873]" />
+                              )}
+                            </div>
+                            <p className="font-secondary mt-0.5 text-xs italic text-[#f6f2e9]/85 sm:text-sm">
+                              {cleanText(winner.metric)}
+                            </p>
                           </motion.div>
-                          <div className="min-w-0">
-                            <h3 className="font-primary text-3xl leading-[0.98] text-[#1e0b03] sm:text-4xl">
-                              {currentAward.title}
-                            </h3>
-                            <p className="mt-1 text-xs leading-snug text-[#3a1a07]/90 sm:text-sm">
-                              {cleanText(currentAward.criteria)}
-                            </p>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <h3 className="font-primary mt-3 text-3xl leading-[1.02] text-[#1e0b03] sm:text-4xl">
-                            {currentAward.title}
-                          </h3>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#3a1a07]/85 sm:text-sm">
-                            {cleanText(currentAward.criteria)}
-                          </p>
-                        </>
-                      )}
-                    </div>
+                        ))}
+                      </div>
 
-                    {/* Engraved Dark-Obsidian & Gold Winner Nameplates */}
-                    <div className="my-auto grid grid-cols-1 gap-2 py-3 sm:grid-cols-2 sm:gap-2.5">
-                      {currentAward.winners.map((winner, wIdx) => (
-                        <motion.div
-                          key={`${currentAward.id}-${winner.name}`}
-                          initial={{ opacity: 0, y: 12, scale: 0.94 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 300,
-                            damping: 22,
-                            delay: 0.08 + wIdx * 0.07,
-                          }}
-                          className={`rounded-2xl border px-4 py-2.5 text-white shadow-md ${
-                            isGrandLegend
-                              ? "border-[#fff2b2]/80 bg-gradient-to-r from-[#210a08] via-[#2c0e0c] to-[#1c0a04] sm:col-span-2 sm:py-4"
-                              : `border-[#f5da88]/55 bg-[#1b0e05] ${
-                                  currentAward.winners.length === 1
-                                    ? "sm:col-span-2 sm:py-4"
-                                    : ""
-                                }`
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <p
-                              className={`font-primary leading-tight ${
-                                isGrandLegend
-                                  ? "text-xl text-[#fff3ba] sm:text-2xl"
-                                  : "text-base text-[#fae39c] sm:text-lg"
-                              }`}
-                            >
-                              {winner.name}
+                      {/* Shortlist Footer */}
+                      <div className="border-t border-[#5e3807]/25 pt-2.5">
+                        {currentAward.shortlist.length > 0 ? (
+                          <>
+                            <p className="font-primary text-[10px] uppercase tracking-wider text-[#4d2608]/80">
+                              Nominasi Teratas
                             </p>
-                            {isGrandLegend && (
-                              <Crown className="h-5 w-5 shrink-0 text-[#f8d873]" />
-                            )}
-                          </div>
-                          <p className="font-secondary mt-0.5 text-xs italic text-[#f6f2e9]/85 sm:text-sm">
-                            {cleanText(winner.metric)}
+                            <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#2a1205]/90">
+                              {currentAward.shortlist.map(cleanText).join(" · ")}
+                            </p>
+                          </>
+                        ) : (
+                          <p className="font-secondary text-xs italic text-[#3a1a07]/75">
+                            Penghargaan resmi Soekabahasa Hall of Fame 2026
                           </p>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    {/* Shortlist Footer */}
-                    <div className="border-t border-[#5e3807]/25 pt-2.5">
-                      {currentAward.shortlist.length > 0 ? (
-                        <>
-                          <p className="font-primary text-[10px] uppercase tracking-wider text-[#4d2608]/80">
-                            Nominasi Teratas
-                          </p>
-                          <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[#2a1205]/90">
-                            {currentAward.shortlist.map(cleanText).join(" · ")}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="font-secondary text-xs italic text-[#3a1a07]/75">
-                          Penghargaan resmi Soekabahasa Hall of Fame 2026
-                        </p>
-                      )}
-                    </div>
-                  </motion.div>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
                 </AnimatePresence>
 
                 {/* Bottom Stage Controls inside the Fixed-Height Gold Plate */}
@@ -726,7 +898,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                   <button
                     type="button"
                     onClick={handlePrev}
-                    disabled={activeIndex === 0 || isCharging}
+                    disabled={activeIndex <= 0 || isCharging}
                     className="font-primary inline-flex items-center gap-1 rounded-full border border-[#3a1a07]/30 bg-white/45 px-3.5 py-2 text-xs text-[#261106] transition hover:bg-white/75 disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -749,8 +921,8 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                       )}
                       <span>
                         {revealedCount === totalCount - 1
-                          ? "Buka Soeka Legend"
-                          : `Buka Plakat ${ROMAN[revealedCount] ?? revealedCount + 1}`}
+                          ? "Buka Award · Soeka Legend"
+                          : `Buka Award ${ROMAN[revealedCount] ?? revealedCount + 1}`}
                       </span>
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -775,7 +947,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
             </motion.div>
           </div>
 
-          {/* RIGHT / TRAY: Fixed 9-Plaque Index (All 9 slots always present, constant height) */}
+          {/* RIGHT / TRAY: Fixed 9-Award Index (All 9 slots always present, constant height) */}
           <div className="lg:col-span-5">
             <div className="grid h-full grid-cols-3 gap-2.5 sm:gap-3">
               {orderedAwards.map((award, idx) => {
@@ -853,7 +1025,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                         <p className="font-primary line-clamp-2 text-[11px] leading-tight sm:text-xs">
                           {isNextToUnlock
                             ? isLegendSlot
-                              ? "Buka Legend"
+                              ? "Buka Award"
                               : "Siap Dibuka"
                             : isTop3Finale
                               ? "Puncak"
