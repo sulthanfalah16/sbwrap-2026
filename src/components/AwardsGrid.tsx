@@ -605,37 +605,47 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                           : "bg-[radial-gradient(circle_at_center,#3c240a_0%,#1a0e05_64%,#0e0702_100%)] text-[#fae39c]"
                       }`}
                     >
-                      {/* Clean Soft Tapered Renaissance Sunburst SVG */}
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{
-                          duration: isPendingLegend ? 9 : 12,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                        className="pointer-events-none absolute h-[430px] w-[430px]"
-                      >
-                        <RenaissanceSunburstSvg isLegend={isPendingLegend} />
-                      </motion.div>
-
-                      {/* Counter-rotating Delicate Outer Ring for Soeka Legend */}
-                      {isPendingLegend && (
+                      {/* Center Medallion + Perfectly Concentric Sunburst Rays, Halo & Circular Charge Ring */}
+                      <div className="relative z-10 flex h-32 w-32 items-center justify-center">
+                        {/* Clean Soft Tapered Renaissance Sunburst SVG anchored to exact medallion center */}
                         <motion.div
-                          animate={{ rotate: -360 }}
+                          animate={{ rotate: 360 }}
                           transition={{
-                            duration: 16,
+                            duration: isPendingLegend ? 9 : 12,
                             repeat: Infinity,
                             ease: "linear",
                           }}
-                          className="pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-[#fff3ba]/35"
-                        />
-                      )}
+                          className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2"
+                        >
+                          <RenaissanceSunburstSvg isLegend={isPendingLegend} />
+                        </motion.div>
 
-                      {/* Center Medallion with Smooth Circular Charge Progress Ring */}
-                      <div className="relative z-10 flex h-32 w-32 items-center justify-center">
+                        {/* Counter-rotating Delicate Outer Ring for Soeka Legend */}
+                        {isPendingLegend && (
+                          <motion.div
+                            animate={{ rotate: -360 }}
+                            transition={{
+                              duration: 16,
+                              repeat: Infinity,
+                              ease: "linear",
+                            }}
+                            className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#fff3ba]/40"
+                          />
+                        )}
+
+                        {/* Soft Radial Core Glow directly behind the medallion */}
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl ${
+                            isPendingLegend
+                              ? "bg-[#ffe999]/35"
+                              : "bg-[#f3c353]/30"
+                          }`}
+                        />
+
                         <svg
                           viewBox="0 0 120 120"
-                          className="absolute inset-0 h-full w-full -rotate-90"
+                          className="relative z-10 h-full w-full -rotate-90"
                         >
                           <circle
                             cx="60"
@@ -676,7 +686,7 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                             repeat: Infinity,
                             ease: "easeInOut",
                           }}
-                          className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#fff3ba] bg-gradient-to-br from-[#fff2b8] via-[#dfa93b] to-[#8f560b] shadow-[0_0_40px_rgba(250,227,156,0.65)]"
+                          className="absolute z-20 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#fff3ba] bg-gradient-to-br from-[#fff2b8] via-[#dfa93b] to-[#8f560b] shadow-[0_0_40px_rgba(250,227,156,0.65)]"
                         >
                           {isPendingLegend ? (
                             <RoyalCrownOrnament className="w-15 drop-shadow-sm" />
@@ -688,14 +698,14 @@ export default function AwardsGrid({ awards }: { awards: AwardCategory[] }) {
                         </motion.div>
                       </div>
 
-                      <p className="font-secondary relative z-10 mt-6 text-xs tracking-[0.22em] text-[#fae39c]/85 uppercase sm:text-sm">
+                      <p className="font-secondary relative z-10 mt-7 text-xs tracking-[0.22em] text-[#fae39c]/90 uppercase drop-shadow-xs sm:text-sm">
                         {isPendingLegend
                           ? "Grand Finale · Mahkota Tertinggi"
                           : isPendingFinale
                             ? "3 Besar Puncak Apresiasi"
                             : "Membuka Segel Award Emas"}
                       </p>
-                      <p className="font-primary relative z-10 mt-1.5 text-2xl text-white sm:text-3xl">
+                      <p className="font-primary relative z-10 mt-1.5 text-2xl text-white drop-shadow-xs sm:text-3xl">
                         Award {ROMAN[pendingIndex ?? 0] ?? (pendingIndex ?? 0) + 1} / IX
                       </p>
                     </motion.div>
