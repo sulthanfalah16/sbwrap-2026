@@ -211,18 +211,18 @@ async function exportStoryCardCanvas(user: Participant): Promise<string> {
   ctx.font = `400 40px ${serifFamily}`;
   ctx.fillText(motto, padX, lastNameY + 64);
 
-  // Middle Bento Grid: 2 Top Black Cards + 1 Full-Width Bottom Black Card
-  const cardTop = 815;
+  // Middle Bento Grid: 2 Top Stat Cards + Meja Bahasa Favorit + Hall of Fame Awarding Box
+  const cardTop = 735;
   const gap = 28;
   const halfW = (1080 - padX * 2 - gap) / 2; // 448
-  const topCardH = 420;
+  const topCardH = 300;
 
   const drawBlackCard = (x: number, y: number, w: number, h: number) => {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.92)";
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.lineWidth = 3.5;
+    ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(x, y, w, h, 54);
+    ctx.roundRect(x, y, w, h, 42);
     ctx.fill();
     ctx.stroke();
   };
@@ -230,109 +230,150 @@ async function exportStoryCardCanvas(user: Participant): Promise<string> {
   drawBlackCard(padX, cardTop, halfW, topCardH);
   drawBlackCard(padX + halfW + gap, cardTop, halfW, topCardH);
 
-  // Card 1 Content: Total Pertemuan
+  // Card 1 Content: TOTAL PERTEMUAN
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-1.2px";
+      "0.5px";
   }
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 32px ${sansFamily}`;
-  ctx.fillText("Total Pertemuan", padX + 44, cardTop + 82);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+  ctx.font = `600 24px ${sansFamily}`;
+  ctx.fillText("TOTAL PERTEMUAN", padX + 42, cardTop + 68);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-3.5px";
+      "-3px";
   }
-  ctx.font = `700 108px ${sansFamily}`;
-  ctx.fillText(`${user.totalAll}x`, padX + 44, cardTop + 206);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `700 104px ${sansFamily}`;
+  ctx.fillText(`${user.totalAll}x`, padX + 42, cardTop + 190);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
       "0px";
   }
   ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-  ctx.font = `400 28px ${sansFamily}`;
-  drawWrappedText(
-    ctx,
-    `${user.totalInti} sesi inti dan ${user.totalSamp} acara sampingan sejak ${formatEventShort(user.firstEvent)}.`,
-    padX + 44,
-    cardTop + 274,
-    halfW - 88,
-    38,
-    3
+  ctx.font = `500 25px ${sansFamily}`;
+  ctx.fillText(
+    `${user.totalInti} Inti · ${user.totalSamp} Sampingan`,
+    padX + 42,
+    cardTop + 250
   );
 
-  // Card 2 Content: Sepanjang 2026
+  // Card 2 Content: SEPANJANG 2026
   const rightCardX = padX + halfW + gap;
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-1.2px";
+      "0.5px";
   }
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 32px ${sansFamily}`;
-  ctx.fillText("Sepanjang 2026", rightCardX + 44, cardTop + 82);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+  ctx.font = `600 24px ${sansFamily}`;
+  ctx.fillText("SEPANJANG 2026", rightCardX + 42, cardTop + 68);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-3.5px";
+      "-3px";
   }
-  ctx.font = `700 108px ${sansFamily}`;
-  ctx.fillText(`${user.total2026}x`, rightCardX + 44, cardTop + 206);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `700 104px ${sansFamily}`;
+  ctx.fillText(`${user.total2026}x`, rightCardX + 42, cardTop + 190);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
       "0px";
   }
   ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
-  ctx.font = `400 28px ${sansFamily}`;
-  drawWrappedText(
-    ctx,
-    `Angkatan ${user.cohortYear}, aktif dalam ${user.yearsActive.length} tahun perjalanan komunitas.`,
-    rightCardX + 44,
-    cardTop + 274,
-    halfW - 88,
-    38,
-    3
-  );
+  ctx.font = `500 25px ${sansFamily}`;
+  ctx.fillText(`Cohort ${user.cohortYear}`, rightCardX + 42, cardTop + 250);
 
-  // Card 3 Content: Bottom Full-Width Black Card
+  // Card 3 Content: MEJA BAHASA FAVORIT
   const wideY = cardTop + topCardH + gap;
   const wideW = 1080 - padX * 2;
-  const wideH = 420;
+  const wideH = 250;
   drawBlackCard(padX, wideY, wideW, wideH);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-1.2px";
+      "0.5px";
   }
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 32px ${sansFamily}`;
-  ctx.fillText("Meja Bahasa Favorit", padX + 52, wideY + 84);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+  ctx.font = `600 24px ${sansFamily}`;
+  ctx.fillText("MEJA BAHASA FAVORIT", padX + 44, wideY + 66);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
+  ctx.font = `500 22px ${sansFamily}`;
+  ctx.fillText(
+    `${formatEventShort(user.firstEvent)} - ${formatEventShort(user.lastEvent)}`,
+    padX + wideW - 44,
+    wideY + 66
+  );
+  ctx.textAlign = "left";
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
-      "-2.5px";
+      "-2px";
   }
-  ctx.font = `700 62px ${sansFamily}`;
-  ctx.fillText(user.topGroup, padX + 52, wideY + 170);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `700 54px ${sansFamily}`;
+  ctx.fillText(user.topGroup, padX + 44, wideY + 144);
 
   if ("letterSpacing" in ctx) {
     (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
       "0px";
   }
-  ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
-  ctx.font = `400 30px ${sansFamily}`;
+  ctx.fillStyle = "#FCD34D";
+  ctx.font = `500 28px ${sansFamily}`;
   const langLine =
     user.languages.length > 0
-      ? `Bahasa yang diikuti: ${user.languages.join(" · ")}`
-      : "Komunitas Penutur Bahasa Asing Soekabahasa";
-  const secondLine =
-    user.awards.length > 0
-      ? `Hall of Fame 2026: ${cleanNoDash(user.awards[0])}`
-      : `Rentang kehadiran: ${formatEventShort(user.firstEvent)} sampai ${formatEventShort(user.lastEvent)}.`;
+      ? user.languages.join("  ·  ")
+      : "Komunitas Soekabahasa";
+  ctx.fillText(langLine, padX + 44, wideY + 202);
 
-  ctx.fillText(langLine, padX + 52, wideY + 244);
-  drawWrappedText(ctx, secondLine, padX + 52, wideY + 298, wideW - 104, 40, 2);
+  // Card 4 Content: Dedicated ★ HALL OF FAME · AWARDING 2026 Box (when participant has awards)
+  if (user.awards.length > 0) {
+    const awY = wideY + wideH + gap;
+    const awH = user.awards[1] ? 245 : 210;
+
+    ctx.fillStyle = "rgba(217, 155, 38, 0.24)";
+    ctx.strokeStyle = "rgba(252, 211, 77, 0.65)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(padX, awY, wideW, awH, 42);
+    ctx.fill();
+    ctx.stroke();
+
+    if ("letterSpacing" in ctx) {
+      (
+        ctx as CanvasRenderingContext2D & { letterSpacing: string }
+      ).letterSpacing = "0.5px";
+    }
+    ctx.fillStyle = "#FCD34D";
+    ctx.font = `700 24px ${sansFamily}`;
+    ctx.fillText("★ HALL OF FAME · AWARDING 2026", padX + 44, awY + 64);
+
+    if ("letterSpacing" in ctx) {
+      (
+        ctx as CanvasRenderingContext2D & { letterSpacing: string }
+      ).letterSpacing = "-0.5px";
+    }
+    ctx.fillStyle = "#FEF3C7";
+    ctx.font = `700 34px ${sansFamily}`;
+    drawWrappedText(
+      ctx,
+      cleanNoDash(user.awards[0]),
+      padX + 44,
+      awY + 124,
+      wideW - 88,
+      44,
+      2
+    );
+
+    if (user.awards[1]) {
+      ctx.fillStyle = "rgba(254, 243, 199, 0.9)";
+      ctx.font = `500 26px ${sansFamily}`;
+      ctx.fillText(`+ ${cleanNoDash(user.awards[1])}`, padX + 44, awY + 198);
+    }
+  }
 
   // Bottom Footer: Official Soekabahasa Oval Logo (left) + instagram.com/soekabahasa (right)
   const footerY = 1765;
@@ -676,57 +717,70 @@ export default function PersonalWrap({
                   </p>
                 </div>
 
-                {/* Middle 3 Black White-Bordered Bento Boxes */}
-                <div className="relative z-10 my-auto space-y-2.5 pt-3">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="flex min-h-[126px] flex-col justify-between rounded-[20px] border-[1.5px] border-white/90 bg-[#000000]/92 p-3 sm:min-h-[148px] sm:p-3.5">
-                      <div>
-                        <p className="font-primary text-[11px] text-white sm:text-xs">
-                          Total Pertemuan
-                        </p>
-                        <p className="font-primary mt-1 text-3xl leading-none text-white tabular-nums sm:text-4xl">
-                          {activeUser.totalAll}x
-                        </p>
-                      </div>
-                      <p className="mt-1.5 text-[10px] leading-snug text-white/85 sm:text-[11px]">
-                        {activeUser.totalInti} sesi inti &amp;{" "}
-                        {activeUser.totalSamp} sampingan sejak{" "}
-                        {formatEventShort(activeUser.firstEvent)}.
+                {/* Middle Bento Boxes matching previous 4-box layout & Hall of Fame block */}
+                <div className="relative z-10 my-auto space-y-2 pt-2.5 sm:space-y-2.5">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+                    <div className="flex flex-col justify-between rounded-[16px] border border-white/75 bg-black/78 p-2.5 backdrop-blur-xs sm:rounded-[18px] sm:p-3.5">
+                      <p className="text-[9px] font-semibold tracking-wider text-white/75 uppercase sm:text-[10px]">
+                        Total Pertemuan
+                      </p>
+                      <p className="font-primary mt-1 text-3xl leading-none text-white tabular-nums sm:text-4xl">
+                        {activeUser.totalAll}x
+                      </p>
+                      <p className="mt-1.5 text-[10px] leading-snug text-white/85 tabular-nums sm:text-[11px]">
+                        {activeUser.totalInti} Inti · {activeUser.totalSamp}{" "}
+                        Sampingan
                       </p>
                     </div>
 
-                    <div className="flex min-h-[126px] flex-col justify-between rounded-[20px] border-[1.5px] border-white/90 bg-[#000000]/92 p-3 sm:min-h-[148px] sm:p-3.5">
-                      <div>
-                        <p className="font-primary text-[11px] text-white sm:text-xs">
-                          Sepanjang 2026
-                        </p>
-                        <p className="font-primary mt-1 text-3xl leading-none text-white tabular-nums sm:text-4xl">
-                          {activeUser.total2026}x
-                        </p>
-                      </div>
-                      <p className="mt-1.5 text-[10px] leading-snug text-white/85 sm:text-[11px]">
-                        Angkatan {activeUser.cohortYear}, aktif dalam{" "}
-                        {activeUser.yearsActive.length} tahun komunitas.
+                    <div className="flex flex-col justify-between rounded-[16px] border border-white/75 bg-black/78 p-2.5 backdrop-blur-xs sm:rounded-[18px] sm:p-3.5">
+                      <p className="text-[9px] font-semibold tracking-wider text-white/75 uppercase sm:text-[10px]">
+                        Sepanjang 2026
+                      </p>
+                      <p className="font-primary mt-1 text-3xl leading-none text-white tabular-nums sm:text-4xl">
+                        {activeUser.total2026}x
+                      </p>
+                      <p className="mt-1.5 text-[10px] leading-snug text-white/85 tabular-nums sm:text-[11px]">
+                        Cohort {activeUser.cohortYear}
                       </p>
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border-[1.5px] border-white/90 bg-[#000000]/92 p-3.5 sm:p-4">
-                    <p className="font-primary text-[11px] text-white sm:text-xs">
-                      Meja Bahasa Favorit
-                    </p>
-                    <p className="font-primary mt-0.5 text-base leading-tight text-white sm:text-lg">
+                  <div className="rounded-[16px] border border-white/75 bg-black/78 p-3 backdrop-blur-xs sm:rounded-[18px] sm:p-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[9px] font-semibold tracking-wider text-white/75 uppercase sm:text-[10px]">
+                        Meja Bahasa Favorit
+                      </p>
+                      <span className="text-[9px] text-white/65 tabular-nums sm:text-[10px]">
+                        {formatEventShort(activeUser.firstEvent)} -{" "}
+                        {formatEventShort(activeUser.lastEvent)}
+                      </span>
+                    </div>
+                    <p className="font-primary mt-1 text-base leading-tight text-white sm:text-lg">
                       {activeUser.topGroup}
                     </p>
-                    <p className="mt-1.5 text-[10px] leading-snug text-white/85 sm:text-[11px]">
+                    <p className="mt-1 text-[10px] font-medium leading-snug text-[#FCD34D] sm:text-[11px]">
                       {activeUser.languages.length > 0
-                        ? `Bahasa: ${activeUser.languages.join(" · ")}`
-                        : "Komunitas Penutur Bahasa Asing Soekabahasa"}
-                      {activeUser.awards.length > 0
-                        ? ` · Apresiasi: ${cleanNoDash(activeUser.awards[0])}`
-                        : ` · Terakhir hadir ${formatEventShort(activeUser.lastEvent)}`}
+                        ? activeUser.languages.join(" · ")
+                        : "Komunitas Soekabahasa"}
                     </p>
                   </div>
+
+                  {activeUser.awards.length > 0 && (
+                    <div className="rounded-[16px] border border-[#FCD34D]/65 bg-[#d99b26]/24 p-3 backdrop-blur-xs sm:rounded-[18px] sm:p-3.5">
+                      <p className="text-[9px] font-bold tracking-wider text-[#FCD34D] uppercase sm:text-[10px]">
+                        ★ Hall of Fame · Awarding 2026
+                      </p>
+                      <p className="font-primary mt-1 text-xs leading-snug text-[#FEF3C7] sm:text-[13px]">
+                        {cleanNoDash(activeUser.awards[0])}
+                      </p>
+                      {activeUser.awards[1] && (
+                        <p className="mt-0.5 text-[10px] text-[#FEF3C7]/90 sm:text-[11px]">
+                          + {cleanNoDash(activeUser.awards[1])}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Footer: Soekabahasa Oval Logo + Instagram URL */}
