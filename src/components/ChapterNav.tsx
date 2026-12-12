@@ -44,7 +44,7 @@ export default function ChapterNav({
 
   return (
     <nav
-      aria-label="Navigasi Bab #SBWrap2026"
+      aria-label="Navigasi Chapter #SBWrap2026"
       className="sticky top-2.5 z-40 mx-auto flex max-w-6xl flex-col items-center gap-1.5 px-3 sm:top-3 sm:px-6"
     >
       <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/25 bg-[#000000]/92 p-1 text-white shadow-[0_14px_40px_-10px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-1.5 no-scrollbar">
@@ -93,7 +93,7 @@ export default function ChapterNav({
           {viewMode === "all" ? (
             <>
               <Sparkles className="h-3 w-3" />
-              <span>Per Bab</span>
+              <span>Per Chapter</span>
             </>
           ) : (
             <>

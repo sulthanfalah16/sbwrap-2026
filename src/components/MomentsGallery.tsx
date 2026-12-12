@@ -99,7 +99,7 @@ export default function MomentsGallery({ data }: { data: SummaryData }) {
 
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="font-primary rounded-full bg-white px-3.5 py-1 text-xs text-[#000000]">
-                  3 Sampingan &apos;26
+                  3 Sub-activity &apos;26
                 </span>
                 <span className="font-primary rounded-full border border-white/30 bg-black/65 px-3.5 py-1 text-xs text-white backdrop-blur-md">
                   85,7% Wajah Lama

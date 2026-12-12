@@ -84,7 +84,7 @@ export default function Footer2027({
                   className="btn-black inline-flex items-center gap-2 px-6 py-3 text-xs sm:px-8 sm:py-4 sm:text-base"
                 >
                   <Layers className="h-4 w-4 shrink-0" />
-                  <span>Buka Semua Bab Sekaligus</span>
+                  <span>Buka Semua Chapter Sekaligus</span>
                 </button>
               )}
 

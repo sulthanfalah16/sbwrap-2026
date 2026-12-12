@@ -48,10 +48,10 @@ function AnimatedNumber({
 }
 
 const ERA_BADGES: Record<number, { title: string; highlight: string }> = {
-  2023: { title: "Fondasi Tiga Meja", highlight: "54,7% kembali lagi" },
+  2023: { title: "3 Pertemuan Perdana", highlight: "54,7% kembali lagi" },
   2024: { title: "12 Bulan Tanpa Putus", highlight: "Peserta unik naik 3x" },
   2025: { title: "Rekor 399 Pendaftar", highlight: "Puncak 49 di Agu '25" },
-  2026: { title: "Polyglot Renaissance", highlight: "63,7% wajah lama" },
+  2026: { title: "Polyglot Renaissance", highlight: "7 bahasa · 38,8% Non-English" },
 };
 
 const LANG_GLYPHS: Record<string, { glyph: string; native: string }> = {
@@ -138,10 +138,10 @@ export default function StatsBento({
           {/* Centered Headline resting on the lower cream paper */}
           <div className="relative z-20 mx-auto -mt-14 max-w-4xl px-4 text-center sm:-mt-36 md:-mt-52 lg:-mt-64">
             <h2 className="font-primary text-5xl leading-[0.94] text-[#3d0c0f] sm:text-7xl md:text-[5.6rem]">
-              Rumah
+              Tempat
             </h2>
             <p className="font-secondary mt-1 text-[1.7rem] leading-[1.08] text-[#3d0c0f] sm:text-5xl md:text-[3.35rem]">
-              yang selalu didatangi pulang
+              yang selalu bikin kembali
             </p>
             <p className="font-primary mt-3 text-sm text-[#3d0c0f] sm:mt-5 sm:text-lg">
               Empat tahun dalam satu kanvas
@@ -160,10 +160,10 @@ export default function StatsBento({
                     <AnimatedNumber value={data.meta.totalEvents} suffix=" Acara" />
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-white/88 sm:text-[15px]">
-                    {data.meta.intiEvents} pertemuan inti bulanan dan{" "}
-                    {data.meta.sampinganEvents} acara sampingan sejak Agustus
+                    {data.meta.intiEvents} main activity bulanan dan{" "}
+                    {data.meta.sampinganEvents} sub-activity sejak Agustus
                     2023 hingga November 2026, rata-rata 30 peserta di tiap
-                    acara inti.
+                    main activity.
                   </p>
                 </div>
               </article>
@@ -213,13 +213,13 @@ export default function StatsBento({
                   <p className="font-primary mt-2 text-4xl leading-none text-white sm:text-5xl">
                     <AnimatedNumber
                       value={data.meta.totalParticipants}
-                      suffix=" Jiwa"
+                      suffix=" Peserta"
                     />
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-white/88 sm:text-[15px]">
-                    Keluarga besar penutur unik yang pernah duduk satu meja di
-                    Soekabahasa, termasuk {year2026.newRegistrations} teman baru
-                    yang pertama kali bergabung sepanjang 2026.
+                    Penutur unik yang pernah duduk satu meja di Soekabahasa,
+                    termasuk {year2026.newRegistrations} teman baru yang pertama
+                    kali bergabung sepanjang 2026.
                   </p>
                 </div>
               </article>
@@ -342,11 +342,11 @@ export default function StatsBento({
                     <div>
                       <span className="text-white/65">Unik</span>
                       <p className="font-primary text-white tabular-nums">
-                        {activeYear.uniqueParticipants} jiwa
+                        {activeYear.uniqueParticipants} peserta
                       </p>
                     </div>
                     <div>
-                      <span className="text-white/65">Avg / Inti</span>
+                      <span className="text-white/65">Avg / Main</span>
                       <p className="font-primary text-white tabular-nums">
                         {activeYear.avgPerInti.toFixed(1).replace(".", ",")}
                       </p>

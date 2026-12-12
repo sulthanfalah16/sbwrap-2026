@@ -189,7 +189,7 @@ export default function WrapExperience({
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>
-                  {stage === 1 ? "Prolog" : `Bab ${STAGES[stage - 1].roman}`}
+                  {stage === 1 ? "Prolog" : `Chapter ${STAGES[stage - 1].roman}`}
                 </span>
               </button>
 
@@ -198,7 +198,7 @@ export default function WrapExperience({
                   isDarkFooterBar ? "text-white/80" : "text-[#3d0c0f]/80"
                 }`}
               >
-                Bab {STAGES[stage].roman} / VI
+                Chapter {STAGES[stage].roman} / VI
               </span>
 
               <button

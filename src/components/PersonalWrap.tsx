@@ -254,7 +254,7 @@ async function exportStoryCardCanvas(user: Participant): Promise<string> {
   ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
   ctx.font = `500 25px ${sansFamily}`;
   ctx.fillText(
-    `${user.totalInti} Inti · ${user.totalSamp} Sampingan`,
+    `${user.totalInti} Main · ${user.totalSamp} Sub-activity`,
     padX + 42,
     cardTop + 250
   );
@@ -728,8 +728,8 @@ export default function PersonalWrap({
                         {activeUser.totalAll}x
                       </p>
                       <p className="mt-1.5 text-[10px] leading-snug text-white/85 tabular-nums sm:text-[11px]">
-                        {activeUser.totalInti} Inti · {activeUser.totalSamp}{" "}
-                        Sampingan
+                        {activeUser.totalInti} Main · {activeUser.totalSamp}{" "}
+                        Sub-activity
                       </p>
                     </div>
 

@@ -293,7 +293,7 @@ export default function HeroParallax({
                 style={{ opacity: stickyCueOpacity }}
                 className="btn-black pointer-events-auto mt-4 px-7 py-3 text-xs shadow-[0_16px_36px_-12px_rgba(0,0,0,0.45)] sm:mt-6 sm:px-12 sm:py-3.5 sm:text-base"
               >
-                Mulai Chapter Kilas Balik
+                Buka Chapter Kilas Balik
               </motion.button>
             </div>
           </motion.div>
@@ -326,7 +326,7 @@ export default function HeroParallax({
         {isStaged ? (
           <div className="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#f6f2e9] via-[#f6f2e9]/95 to-transparent px-4 pb-12 pt-24 text-center sm:pb-16">
             <p className="font-secondary italic text-lg text-[#3d0c0f] sm:text-2xl">
-              Enam bab perjalanan, dibuka satu per satu.
+              Enam chapter perjalanan, dibuka satu per satu.
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -334,7 +334,7 @@ export default function HeroParallax({
                 onClick={onStartJourney}
                 className="btn-black inline-flex items-center gap-2 px-7 py-3.5 text-sm shadow-[0_14px_35px_-8px_rgba(0,0,0,0.4)]"
               >
-                <span>Mulai Chapter I: Kilas Balik</span>
+                <span>Buka Chapter I: Kilas Balik</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
@@ -343,7 +343,7 @@ export default function HeroParallax({
                 className="font-primary inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#000000] bg-[#f6f2e9]/90 px-5 py-3.5 text-xs text-[#000000] backdrop-blur-md transition hover:bg-black/5"
               >
                 <Layers className="h-3.5 w-3.5" />
-                <span>Lihat Semua Bab Sekaligus</span>
+                <span>Lihat Semua Chapter Sekaligus</span>
               </button>
             </div>
           </div>
